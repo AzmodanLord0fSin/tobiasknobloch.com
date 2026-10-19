@@ -1,0 +1,7 @@
+.superpowers/
+.textsync/
+.claude/
+.vorschau/
+# Klartext bleibt lokal, solange nur die verschlüsselte Vorschau online ist.
+# Zum offiziellen Livegang diese Zeile entfernen.
+/beruflich.html
