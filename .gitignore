@@ -2,6 +2,7 @@
 .textsync/
 .claude/
 .vorschau/
-# Klartext bleibt lokal, solange nur die verschlüsselte Vorschau online ist.
-# Zum offiziellen Livegang diese Zeile entfernen.
-/beruflich.html
+
+# Recherche-Notizen und Berichte, nicht für die Website
+research_notes/
+reports/

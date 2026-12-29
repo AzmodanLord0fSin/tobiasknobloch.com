@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Persönliche Seite von Tobias Knobloch. Fünf selbstgebaute Programme: Serverüberwachung, eine Fahrradkarte mit Fog of War, ein CORS-Umweg ohne Backend, Vorlesungstranskription und ein Notfallplan für IT und Anlagen.">
+<meta name="description" content="Persönliche Seite von Tobias Knobloch. Vier selbstgebaute Programme: Serverüberwachung, eine Fahrradkarte mit Fog of War, ein CORS-Umweg ohne Backend und Vorlesungstranskription. Berufliche Projekte auf einer eigenen Seite.">
 <meta name="color-scheme" content="dark light">
 <meta property="og:title" content="Tobias Knobloch">
-<meta property="og:description" content="Persönliche Seite von Tobias Knobloch. Fünf selbstgebaute Programme: Serverüberwachung, eine Fahrradkarte mit Fog of War, ein CORS-Umweg ohne Backend, Vorlesungstranskription und ein Notfallplan für IT und Anlagen.">
+<meta property="og:description" content="Persönliche Seite von Tobias Knobloch. Vier selbstgebaute Programme: Serverüberwachung, eine Fahrradkarte mit Fog of War, ein CORS-Umweg ohne Backend und Vorlesungstranskription. Berufliche Projekte auf einer eigenen Seite.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tobiasknobloch.com/">
 <link rel="canonical" href="https://tobiasknobloch.com/">
@@ -64,6 +64,42 @@ a { color: inherit; }
 .top nav { display: flex; gap: 22px; }
 .top a { text-decoration: none; opacity: .62; transition: opacity .2s; }
 .top a:hover { opacity: 1; }
+
+/* ============================================================
+   WEICHE — erst wählen: privat oder beruflich
+   ============================================================ */
+.gate { height: 100vh; display: flex; }
+.gate a {
+  flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 28px 64px; text-decoration: none; min-width: 0;
+  transition: flex-grow .5s cubic-bezier(.2,.7,.2,1);
+}
+.gate a:hover, .gate a:focus-visible { flex-grow: 1.35; }
+.gate a:focus-visible { outline-offset: -6px; }
+.gate .g-priv { background: var(--dark); color: #F4F2ED; }
+.gate .g-job  { background: var(--paper); color: #12120F; }
+.gate .g-no {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+  color: var(--acc); margin-bottom: 18px;
+}
+.gate .g-t {
+  font-size: clamp(44px, 8.2vw, 124px); font-weight: 800;
+  letter-spacing: -.055em; line-height: .86;
+}
+.gate .g-s { font-size: 15px; line-height: 1.55; max-width: 34ch; margin-top: 20px; }
+.gate .g-priv .g-s { color: #82828C; }
+.gate .g-job  .g-s { color: #767268; }
+.gate .g-go {
+  margin-top: 26px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+  display: inline-flex; gap: 10px; transition: gap .2s;
+}
+.gate .g-go em { font-style: normal; color: var(--acc); }
+.gate a:hover .g-go { gap: 16px; }
+@media (max-width: 820px) {
+  .gate { flex-direction: column; height: auto; min-height: 100vh; }
+  .gate a { min-height: 50vh; padding-bottom: 40px; }
+  .gate a:hover, .gate a:focus-visible { flex-grow: 1; }
+}
 
 /* ============================================================
    HERO — Typo-Vorhang
@@ -414,27 +450,6 @@ a { color: inherit; }
   overflow-x: auto; white-space: pre;
 }
 
-/* --- Beleg: Phasenleiste --- */
-.phases { border: 1px solid var(--rule); padding: 24px 22px; font-family: var(--mono); }
-.phases .lbl { font-size: 10.5px; letter-spacing: .13em; color: var(--ink-2); margin-bottom: 22px; }
-.phase { display: flex; gap: 15px; align-items: flex-start; padding-bottom: 19px; position: relative; }
-.phase:last-child { padding-bottom: 0; }
-.phase::before { content: ""; position: absolute; left: 5px; top: 15px; bottom: -4px; width: 1px; background: var(--rule); }
-.phase:last-child::before { display: none; }
-.phase .dot {
-  width: 11px; height: 11px; border: 1px solid var(--acc); flex: 0 0 auto;
-  margin-top: 3px; position: relative; z-index: 2; background: var(--ground);
-}
-.phase.it .dot { background: var(--acc); }
-.phase .tx { font-size: 11px; line-height: 1.45; }
-.phase .tx b { display: block; font-weight: 400; letter-spacing: .1em; margin-bottom: 4px; }
-.phase .tx span { color: var(--ink-2); font-size: 10.5px; }
-.phase .side {
-  margin-left: auto; font-size: 9.5px; letter-spacing: .1em; color: var(--ink-2);
-  border: 1px solid var(--rule); padding: 3px 7px; flex: 0 0 auto;
-}
-.phase.ot .side { color: var(--acc); border-color: var(--acc); }
-
 /* ============================================================
    NEBENAN + FUSSZEILE
    ============================================================ */
@@ -486,40 +501,6 @@ a { color: inherit; }
   * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
   .torch-stage .lit { --ms: 320px; transition: none; }
 }
-
-/* Projekt 06 — Sanierungs-Karte */
-.golinks { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 26px; }
-.golinks + .note { margin-top: 4px; }
-.fix { border: 1px solid var(--rule); }
-.fix-hd, .fix-foot {
-  display: flex; justify-content: space-between; gap: 10px;
-  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
-  color: var(--ink-2); padding: 12px 15px;
-}
-.fix-hd  { border-bottom: 1px solid var(--rule); }
-.fix-foot { border-top: 1px solid var(--rule); }
-.fix-foot b { color: var(--acc); font-weight: 600; }
-.fix-row {
-  padding: 13px 15px; border-top: 1px solid var(--rule);
-  font-size: 13px; line-height: 1.5; display: grid; gap: 4px;
-}
-.fix-row:first-of-type { border-top: none; }
-.fix-row s { color: var(--ink-2); text-decoration-thickness: 1px; }
-.fix-row b { font-weight: 600; }
-.fix-row b::before { content: "→ "; color: var(--acc); }
-
-/* 06 · Refactor/CI-Lauf — Tests grün, Bugs gefangen, Linter sauber */
-.fix-tests { padding: 12px 15px; border-top: 1px solid var(--rule); font-family: var(--mono); }
-.ft-hd { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .1em; color: var(--ink-2); margin-bottom: 9px; }
-.ft-dots { display: flex; gap: 3px; }
-.ft-dots i { flex: 1; height: 13px; border: 1px solid var(--rule); background: transparent; transition: background .18s, border-color .18s; }
-.ft-dots i.pass { background: #35B36A; border-color: #35B36A; }
-.ft-dots i.bug  { background: #C4463F; border-color: #C4463F; }
-.fix-row b { transition: opacity .3s, color .3s; }
-.fix-row.pending s { text-decoration: none; color: var(--ink); }
-.fix-row.pending b { opacity: 0; }
-.fix-row.flash b { color: var(--acc); }
-#fixLint.run { color: var(--ink-2); }
 
 /* ============================================================
    INTERAKTIV — jede Spielerei zeigt das Prinzip des Projekts
@@ -624,19 +605,6 @@ a { color: inherit; }
 }
 .tr .dup-note.on { max-height: 60px; opacity: 1; padding: 2px 0 2px 10px; }
 
-/* --- 05 · IT-Sicht ⟷ Anlage --- */
-.ph-switch { display: inline-flex; border: 1px solid var(--rule); margin-bottom: 22px; }
-.ph-switch button {
-  font: inherit; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
-  background: none; border: none; color: var(--ink-2); cursor: pointer; padding: 7px 13px;
-  transition: color .2s, background .2s;
-}
-.ph-switch button + button { border-left: 1px solid var(--rule); }
-.ph-switch button.on { background: var(--acc); color: #fff; }
-.phase.diff .side { color: var(--acc); border-color: var(--acc); }
-.phase .tx span { transition: color .25s; }
-.phase.flash .tx span { color: var(--ink); }
-
 @media (max-width: 820px) {
   .spec .row { grid-template-columns: 1fr auto; }
   .spec .row > dt { grid-column: 1; grid-row: 1; }
@@ -653,9 +621,26 @@ a { color: inherit; }
   <nav>
     <a href="#zeug">ZEUG</a>
     <a href="#nebenan">NEBENAN</a>
+    <a href="beruflich.html">BERUFLICH</a>
     <a href="#kontakt">KONTAKT</a>
   </nav>
 </header>
+
+<!-- ===================== WEICHE ===================== -->
+<section class="gate" aria-label="Bereich wählen">
+  <a class="g-priv" href="#hero">
+    <span class="g-no">AN AUDIENCE OF ONE</span>
+    <span class="g-t">Privat</span>
+    <span class="g-s">Programme, die ich für mich selbst baue. Gerade laufen vier davon.</span>
+    <span class="g-go">WEITERSCROLLEN <em>↓</em></span>
+  </a>
+  <a class="g-job" href="beruflich.html">
+    <span class="g-no">ISMS &amp; OT-SECURITY</span>
+    <span class="g-t">Beruflich</span>
+    <span class="g-s">Projekte aus Fahrzeugwerken und Kundenaufträgen, rund um ISO/IEC 27001 und IEC 62443.</span>
+    <span class="g-go">ZUR SEITE <em>→</em></span>
+  </a>
+</section>
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="hero">
@@ -668,7 +653,7 @@ a { color: inherit; }
     </div>
     <div class="reveal" id="reveal">
       <div class="who">TOBIAS KNOBLOCH · IT &amp; SICHERHEIT</div>
-      <p>Fängt meistens damit an, dass mich irgendwas nervt. Ein paar Wochenenden später läuft dann ein Programm dafür.</p>
+      <p>Fängt meistens damit an, dass es noch kein Tool für mein Problem gibt. Ich schraube so lange, bis ich eine gute Lösung gefunden habe.</p>
     </div>
     <div class="hint" id="hint">SCROLLEN<em></em></div>
   </div>
@@ -692,7 +677,7 @@ a { color: inherit; }
 <div class="wrap" id="hell">
   <section class="sec" id="zeug">
     <div class="sec-hd">
-      <h2>Fünf Sachen, die laufen</h2>
+      <h2>Vier Tools</h2>
       <span>STAND JULI 2026</span>
     </div>
 
@@ -701,44 +686,44 @@ a { color: inherit; }
       <div>
         <div class="proj-no">01 — WEB-ANWENDUNG</div>
         <h3>Was auf meinem Server läuft, und ob es noch läuft</h3>
-        <p>Auf dem Server laufen ein paar Dienste durch. Wenn einer abstürzt, merke ich das im Zweifel erst Tage später, weil irgendwo etwas fehlt. Vorher müsste ich mich einloggen und die Statusausgaben durchgehen, und das mache ich natürlich nicht jeden Morgen.</p>
-        <p class="muted">Jetzt gibt es eine Weboberfläche, die das für mich abfragt: Zustand, Laufzeit, die letzten Logzeilen. Wichtig war mir dabei, dass die Dienste selbst nichts davon mitbekommen. Kein Agent, den ich überall mitinstallieren muss. Sie schreiben ihre Logs und JSON-Dateien weiter wie vorher, das Board liest die nur aus. Wenn es abstürzt, läuft der Rest einfach weiter.</p>
+        <p>Auf dem Server laufen durchgängig ein paar Dienste. Wenn einer abstürzt, merke ich das im Zweifel erst Tage später, weil irgendwo etwas fehlt. Vorher müsste ich mich einloggen und die Statusausgaben durchgehen, und das mache ich natürlich nicht jeden Morgen.</p>
+        <p class="muted">Jetzt gibt es ein Dashboard, das das für mich abfragt: Zustand, Laufzeit, die letzten Logzeilen. Wichtig war mir dabei, dass der Server selbst nicht zusätzlich belastet wird und dass kein separater Agent mitinstalliert werden muss. Logs und JSON-Dateien werden geschrieben und das Dashboard liest nur aus.</p>
         <div class="prob">AUFBAU</div>
         <dl class="spec" id="spec">
           <div class="row" role="button" tabindex="0" aria-expanded="false">
             <dt>Prozess</dt><dd>Ein Flask-Dienst, selbst unter systemd, hinter Reverse-Proxy mit HTTPS</dd>
             <span class="tog" aria-hidden="true">+</span>
-            <p class="why">systemd startet den Dienst nach Absturz oder Neustart von selbst wieder. Der Reverse-Proxy nimmt HTTPS ab — die App selbst spricht intern nur Klartext.</p>
+            <p class="why">systemd startet den Dienst nach Absturz oder Neustart von selbst wieder. HTTPS endet am Reverse-Proxy. Intern spricht die App nur Klartext.</p>
           </div>
           <div class="row" role="button" tabindex="0" aria-expanded="false">
             <dt>Zugang</dt><dd>Session-Login, TOTP als zweiter Faktor, davor eine eigene Basic-Auth-Schicht</dd>
             <span class="tog" aria-hidden="true">+</span>
-            <p class="why">Drei Schichten hintereinander. Basic-Auth fragt der Server ab, bevor die App die Anfrage überhaupt sieht — dann Passwort, dann ein Zahlencode aus der Authenticator-App.</p>
+            <p class="why">Drei Schichten hintereinander. Die Basic-Auth fragt bereits der Server ab, bevor die App die Anfrage überhaupt sieht. Danach kommen das Passwort und ein Zahlencode aus der Authenticator-App.</p>
           </div>
           <div class="row" role="button" tabindex="0" aria-expanded="false">
             <dt>Begrenzung</dt><dd>20 Anmeldeversuche pro Minute, 5 pro Sekunde</dd>
             <span class="tog" aria-hidden="true">+</span>
-            <p class="why">Zwei Grenzen gleichzeitig: die pro Sekunde bremst schnelles Durchprobieren, die pro Minute das langsame. Wer sie reißt, wird kurz ausgesperrt.</p>
+            <p class="why">Zwei Grenzen gleichzeitig: Einmal wird schnelles Durchprobieren gebremst, aber auch das langsame Durchprobieren wird begrenzt. Wird die Grenze überschritten, wird man ausgesperrt.</p>
           </div>
           <div class="row" role="button" tabindex="0" aria-expanded="false">
-            <dt>Zustand</dt><dd>Kein Datenbankserver — JSON-Dateien und Logs im Dateisystem</dd>
+            <dt>Zustand</dt><dd>Kein Datenbankserver, nur JSON-Dateien und Logs im Dateisystem</dd>
             <span class="tog" aria-hidden="true">+</span>
-            <p class="why">Eine Oberfläche, die nur anzeigt, braucht keine Datenbank. Dateien kann ich lesen, sichern und zur Not von Hand reparieren.</p>
+            <p class="why">Das Dashboard ist eine reine Anzeige. Es wird keine Datenbank benötigt. Die dahinter liegenden Dateien werden über SSH bearbeitet.</p>
           </div>
           <div class="row" role="button" tabindex="0" aria-expanded="false">
             <dt>Abfrage</dt><dd><span class="c">systemctl</span> über einen Unterprozess, Ergebnis 30 s zwischengespeichert</dd>
             <span class="tog" aria-hidden="true">+</span>
-            <p class="why">Jeder Aufruf würde sonst systemctl neu starten. Das Ergebnis 30 Sekunden zu behalten reicht — so oft ändert sich der Zustand nicht.</p>
+            <p class="why">Jeder Aufruf würde sonst systemctl neu starten. Das Ergebnis 30 Sekunden zu behalten reicht, so oft ändert sich der Zustand nicht.</p>
           </div>
           <div class="row" role="button" tabindex="0" aria-expanded="false">
-            <dt>Wartung</dt><dd>Eine Flag-Datei sperrt sämtliche Routen — außer von localhost, damit ich mich nicht selbst aussperre</dd>
+            <dt>Wartung</dt><dd>Eine Flag-Datei sperrt sämtliche Routen, nur localhost bleibt offen</dd>
             <span class="tog" aria-hidden="true">+</span>
-            <p class="why">Eine einzelne Datei legt alles still, ohne Deploy. Localhost bleibt offen, damit ich mich beim Warten nicht selbst aussperre.</p>
+            <p class="why">Eine einzelne Datei legt alles still, ohne Deploy. Die Ausnahme für localhost gibt es, damit ich mich bei der Wartung nicht selbst aussperre.</p>
           </div>
           <div class="row" role="button" tabindex="0" aria-expanded="false">
             <dt>Eigenkontrolle</dt><dd>Ein Cron-Job prüft alle 30 Minuten von außen, ob die Oberfläche noch antwortet</dd>
             <span class="tog" aria-hidden="true">+</span>
-            <p class="why">Ein toter Dienst kann nicht melden, dass er tot ist. Also prüft ihn etwas Zweites von außen und schlägt Alarm, wenn nichts mehr antwortet.</p>
+            <p class="why">Ein toter Dienst kann nicht melden, dass er tot ist. Also prüft ihn ein Watchdog von außen und schlägt Alarm, wenn nichts mehr antwortet.</p>
           </div>
         </dl>
         <div class="tags"><span>PYTHON / FLASK</span><span>SYSTEMD</span><span>TOTP</span><span>PSUTIL</span><span>VPS</span></div>
@@ -813,10 +798,11 @@ a { color: inherit; }
       <div>
         <div class="proj-no">03 — CLAUDE SKILL + JS-MODUL</div>
         <h3>An CORS und Cloudflare vorbei, ohne Backend</h3>
-        <p>Beim Windows-95-Dashboard bin ich dagegengelaufen: Eine HTML-Datei ohne eigenen Server darf fremde Seiten nicht auslesen, das unterbindet CORS. Und wo CORS mal nicht blockt, sitzt Cloudflare davor.</p>
+        <p>Wofür braucht man das eigentlich? Für diverse Projekte brauche ich tagesaktuelle Nachrichten, die ich nicht alle über RSS-Feeds beziehen kann. Eine HTML-Datei ohne eigenen Server darf fremde Seiten nicht auslesen, das unterbindet CORS. Und wo CORS mal nicht blockt, sitzt Cloudflare davor.</p>
         <p class="muted">Die übliche Antwort sind öffentliche Proxys, nur sterben die ständig weg oder liefern eine Fehlerseite zurück, die auf den ersten Blick wie ein Treffer aussieht. Meine Variante schickt deshalb alle gleichzeitig los statt der Reihe nach und nimmt den ersten, der etwas Brauchbares zurückgibt. Blockseiten fliegen vorher raus, sonst gewinnt am Ende eine Cloudflare-Warteseite das Rennen. Kommt keiner durch, übernimmt ein Reader-Dienst, der einen echten Browser laufen lässt.</p>
+        <p class="muted">Den Claude Skill dazu habe ich selbst entwickelt. Er gehört nicht zu den fertigen Skills, die man einfach installiert. Drin stecken das JS-Modul und ein Testskript, mit dem sich die Proxy-Liste neu durchprüfen lässt, wenn wieder welche wegsterben.</p>
         <div class="tags"><span>JAVASCRIPT</span><span>KEINE DEPENDENCIES</span><span>CLAUDE SKILL</span></div>
-        <p class="note">Repo ist noch privat, ich muss da vorher aufräumen.</p>
+        <p class="note">Repo ist privat.</p>
       </div>
       <div class="proj-art">
         <div class="race" id="race">
@@ -838,10 +824,10 @@ a { color: inherit; }
         <div class="proj-no">04 — KOMMANDOZEILEN-WERKZEUG</div>
         <h3>Vorlesungsvideos zu Text, mitsamt den Folien</h3>
         <p>Eine Aufzeichnung nochmal durchzugucken dauert genauso lang wie beim ersten Mal. Nur bringt eine reine Tonabschrift wenig, wenn der halbe Inhalt auf Folien steht, über die der Dozent bloß redet.</p>
-        <p class="muted">Das Skript macht deshalb zwei Sachen gleichzeitig. Der Ton läuft durch Whisper, lokal auf dem M-Chip. Parallel schneidet ffmpeg Standbilder raus, die ein Vision-Modell wieder in Markdown zurückschreibt: Aus einem Balkendiagramm wird ein Mermaid-Block, aus einer Folientabelle eine Markdown-Tabelle, Zelle für Zelle statt zusammengefasst. Am Ende steht beides zusammen in einer Obsidian-Notiz, pro Zeitmarke die Folie und was dazu gesagt wurde.</p>
-        <p class="muted">Der Teil, an dem ich am längsten gesessen habe: In einer Vorlesung ist minutenlang dieselbe Folie zu sehen. Die alle einzeln analysieren zu lassen wäre absurd teuer geworden. Also vergleicht das Skript die Standbilder vorher über ihre Graustufen und schickt nur die weg, auf denen sich wirklich etwas geändert hat.</p>
+        <p class="muted">Das Skript macht deshalb zwei Sachen gleichzeitig. Der Ton läuft durch Whisper, lokal auf dem Computer. Parallel schneidet ffmpeg Standbilder raus, die ein Vision-Modell wieder in Markdown zurückschreibt: Aus einem Balkendiagramm wird ein Mermaid-Block, aus einer Folientabelle eine Markdown-Tabelle, Zelle für Zelle statt zusammengefasst. Hier merkt der aufmerksame Leser auch, dass ich das Markdown-Format viel lieber mag als Word o.&nbsp;Ä. Am Ende steht beides zusammen in einer Markdown-Notiz, pro Zeitmarke die Folie und was dazu gesagt wurde.</p>
+        <p class="muted">Der Teil, an dem ich am längsten gesessen habe: In einer Vorlesung ist minutenlang dieselbe Folie zu sehen. Die alle einzeln analysieren zu lassen hätte absurd viel Zeit gedauert. Also vergleicht das Skript die Standbilder vorher über ihre Graustufen und schickt nur die weg, auf denen sich wirklich etwas geändert hat.</p>
         <div class="tags"><span>PYTHON</span><span>MLX-WHISPER</span><span>FFMPEG</span><span>VISION-MODELL</span><span>MERMAID</span></div>
-        <p class="note">Der Ton bleibt auf dem Rechner. Die Folienbilder gehen zur Auswertung an eine Programmierschnittstelle — das nehme ich für die Diagramm-Erkennung in Kauf. Repo ist noch privat.</p>
+        <p class="note">Der Ton bleibt auf dem Computer. Die Folienbilder gehen zur Auswertung an eine Programmierschnittstelle — das nehme ich für die Diagramm-Erkennung in Kauf. Repo ist noch privat.</p>
         
       </div>
       <div class="proj-art">
@@ -882,84 +868,13 @@ xychart-beta
       </div>
     </article>
 
-    <!-- 05 -->
-    <article class="proj">
-      <div>
-        <div class="proj-no">05 — PLAYBOOK</div>
-        <h3>Notfallplan für Büro-IT und Anlagen gleichzeitig</h3>
-        <p>In der Büro-IT nimmt man ein System im Zweifel vom Netz. An einer laufenden Anlage kann genau das teurer werden als der Vorfall selbst. Die Playbooks, die man so findet, kennen aber immer nur eine der beiden Seiten.</p>
-        <p class="muted">Also einen Ablauf geschrieben, der beide abdeckt: welche Schritte gleich bleiben, welche in der Anlagensteuerung anders laufen, und an welchen Stellen sich die zwei Seiten abstimmen müssen, bevor jemand einen Schalter umlegt.</p>
-        <div class="tags"><span>INCIDENT RESPONSE</span><span>OT/ICS</span><span>ÖFFENTLICH</span></div>
-        <a class="go" href="https://github.com/AzmodanLord0fSin/it-ot-incident-response-playbook" target="_blank" rel="noopener"><em>→</em> Auf GitHub ansehen</a>
-      </div>
-      <div class="proj-art">
-        <div class="phases" id="phases">
-          <div class="lbl">DERSELBE VORFALL — WELCHE SCHRITTE AUSEINANDERGEHEN</div>
-          <div class="ph-switch" role="group" aria-label="Sichtweise wählen">
-            <button type="button" class="on" data-mode="it">IT-Sicht</button>
-            <button type="button" data-mode="ot">Anlage</button>
-          </div>
-          <div class="phase" data-diff="0"
-               data-it="Meldung prüfen, Umfang eingrenzen." data-side-it="GLEICH"
-               data-ot="Meldung prüfen, Umfang eingrenzen." data-side-ot="GLEICH">
-            <span class="dot"></span><span class="tx"><b>ERKENNEN</b><span></span></span><span class="side"></span></div>
-          <div class="phase" data-diff="1"
-               data-it="Betroffenes System sofort vom Netz — Ausbreitung stoppen geht vor." data-side-it="SOFORT"
-               data-ot="Nicht einfach trennen. Ein Not-Aus kann teurer sein als der Vorfall — erst Freigabe." data-side-ot="ERST FREIGABE">
-            <span class="dot"></span><span class="tx"><b>EINDÄMMEN</b><span></span></span><span class="side"></span></div>
-          <div class="phase" data-diff="1"
-               data-it="Neu aufsetzen, sauberes Backup zurückspielen, patchen." data-side-it="DIREKT"
-               data-ot="Im laufenden Betrieb oft nicht patchbar — wartet aufs Wartungsfenster." data-side-ot="WARTUNGSFENSTER">
-            <span class="dot"></span><span class="tx"><b>BESEITIGEN</b><span></span></span><span class="side"></span></div>
-          <div class="phase" data-diff="0"
-               data-it="Stufenweise zurück, mit Prüfpunkten auf beiden Seiten." data-side-it="GLEICH"
-               data-ot="Stufenweise anfahren, mit Prüfpunkten auf beiden Seiten." data-side-ot="GLEICH">
-            <span class="dot"></span><span class="tx"><b>WIEDERANLAUF</b><span></span></span><span class="side"></span></div>
-          <div class="phase" data-diff="0"
-               data-it="Was hat gefehlt, was kommt ins Playbook." data-side-it="GLEICH"
-               data-ot="Was hat gefehlt, was kommt ins Playbook." data-side-ot="GLEICH">
-            <span class="dot"></span><span class="tx"><b>NACHBEREITEN</b><span></span></span><span class="side"></span></div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 06 -->
-    <article class="proj">
-      <div>
-        <div class="proj-no">06 — POWERSHELL-WERKZEUGE</div>
-        <h3>Meinen eigenen Code von 2016 bis 2022 nochmal richtig gemacht</h3>
-        <p>Das Älteste auf meinem GitHub sind PowerShell-Skripte aus meiner Zeit im OT-Security-Support: Endpoints härten, Asset-Inventar erheben. Damals zählte nur, dass sie taten, was sie sollten — nicht, dass sie schön aussahen. Sauber liefen sie nie: tote Funktionsaufrufe, alles in einer einzigen Datei, kein einziger Test.</p>
-        <p class="muted">Statt sie zu verstecken, habe ich mich nochmal drangesetzt. Das größte war eine Klick-Oberfläche für den Helpdesk — 414 Zeilen in einer einzigen Datei. Die habe ich so weit auseinandergezogen, bis die eigentliche Arbeit vom Fenster-Drumherum getrennt war und ich sie endlich testen konnte. Bei den kleineren Skripten kamen beim genauen Hinschauen echte Fehler raus: eine Abfrage, die immer „ja" sagte, ein Feld, das leer blieb, weil ich damals die falsche Stelle ausgelesen hatte.</p>
-        <div class="tags"><span>POWERSHELL</span><span>PESTER</span><span>GITHUB ACTIONS</span><span>PSSCRIPTANALYZER</span><span>CIM</span></div>
-        <div class="golinks">
-          <a class="go" href="https://github.com/AzmodanLord0fSin/All-in-One" target="_blank" rel="noopener"><em>→</em> All-in-One</a>
-          <a class="go" href="https://github.com/AzmodanLord0fSin/Collect-Asset-Info" target="_blank" rel="noopener"><em>→</em> Collect-Asset-Info</a>
-        </div>
-        <p class="note">Alte Helpdesk-Werkzeuge, keine Produkte. Der Punkt ist nicht, was sie tun, sondern dass ich sie nicht so liegen lassen wollte.</p>
-      </div>
-      <div class="proj-art">
-        <div class="fix" id="fix">
-          <div class="fix-hd"><span>EIGENER CODE, ÜBERARBEITET</span><span>2016–2022 → 2026</span></div>
-          <div class="fix-row" data-bug="1"><s>Aufruf einer Funktion, die es nie gab</s><b>Bug gefunden, entfernt</b></div>
-          <div class="fix-row" data-bug="1"><s>Eine Bedingung, die immer wahr war</s><b>zweiter echter Bug behoben</b></div>
-          <div class="fix-row"><s>Eine 414-Zeilen-Datei, kein Test</s><b>Logik in Modulen, 26 Tests</b></div>
-          <div class="fix-row"><s>Lief nur auf altem Windows</s><b>CI gegen PowerShell 5.1 &amp; 7</b></div>
-          <div class="fix-tests" id="fixTests">
-            <div class="ft-hd"><span>PESTER · TESTS</span><span id="ftCount">26 / 26 grün</span></div>
-            <div class="ft-dots" id="ftDots"></div>
-          </div>
-          <div class="fix-foot"><span>PSScriptAnalyzer</span><b id="fixLint">0 Befunde</b></div>
-        </div>
-        <button class="race-again" id="fixAgain" type="button"><em>↻</em> Nochmal prüfen</button>
-      </div>
-    </article>
   </section>
 
   <section class="next" id="nebenan">
     <div>
-      <h3>Nebenan läuft noch Windows&nbsp;95.</h3>
-      <p>Mein Nachrichten-Dashboard: siebzehn Feeds in Fenstern, die man ziehen, vergrößern und in die Taskleiste legen kann. Dazu ein Lesemodus, der Artikel aus fremden Seiten rausholt. Das Ganze steckt in einer einzigen HTML-Datei, die man auch einfach doppelklicken kann.</p>
-      <p class="small">Das rechts ist kein Screenshot, die Seite läuft wirklich. Auf dem Handy allerdings eher mäßig.</p>
+      <h3>Ein Nachrichten-Dashboard im Stil von Windows&nbsp;95:</h3>
+      <p>Es sammelt Nachrichten aus 28 Quellen, darunter RansomLook, das die Leak-Seiten von Ransomware-Gruppen im Darknet beobachtet.</p>
+      <p class="small">Im persönlichen Gespräch erzähle ich gerne mehr darüber.</p>
       <a class="go" href="/w95/">Zum Desktop <em>→</em></a>
     </div>
     <div class="proj-art">
@@ -983,6 +898,7 @@ xychart-beta
       <a href="https://github.com/AzmodanLord0fSin" target="_blank" rel="noopener">GITHUB</a>
       <a href="mailto:PLATZHALTER@tobiasknobloch.com">E-MAIL</a>
       <a href="/w95/">WINDOWS 95</a>
+      <a href="beruflich.html">BERUFLICH</a>
     </div>
     <span>KARLSRUHE</span>
   </footer>
@@ -1253,70 +1169,12 @@ function runTr() {
   }, 46);
 }
 
-/* ============================================================
-   Projekt 06 — alten Code „richtig gemacht": Pester-Lauf,
-   die zwei echten Bugs werden gefangen, Linter läuft sauber
-   ============================================================ */
-const fixEl    = document.getElementById("fix");
-const ftDots   = document.getElementById("ftDots");
-const ftCount  = document.getElementById("ftCount");
-const fixLint  = document.getElementById("fixLint");
-const fixAgain = document.getElementById("fixAgain");
-const fixRows  = fixEl ? [...fixEl.querySelectorAll(".fix-row")] : [];
-const NTESTS   = 26;
-const BUGDOTS  = new Set([5, 14]);         // zwei Tests fangen die zwei echten Bugs
-const SOLVE_AT = [4, 10, 17, 23];          // bei diesen Testständen springt je eine Zeile auf „gefixt"
-if (ftDots) for (let i = 0; i < NTESTS; i++) ftDots.appendChild(document.createElement("i"));
-const ftTicks = ftDots ? [...ftDots.children] : [];
-
-function fixDone() {
-  fixRows.forEach(r => r.classList.remove("pending", "flash"));
-  ftTicks.forEach(t => { t.className = "pass"; });
-  if (ftCount) ftCount.textContent = NTESTS + " / " + NTESTS + " grün";
-  if (fixLint) { fixLint.textContent = "0 Befunde"; fixLint.classList.remove("run"); }
-}
-function runFix() {
-  if (!fixEl) return;
-  if (fixAgain) fixAgain.disabled = true;
-  if (REDUCED) { fixDone(); if (fixAgain) fixAgain.disabled = false; return; }
-  fixRows.forEach(r => r.classList.add("pending"));
-  ftTicks.forEach(t => t.className = "");
-  ftCount.textContent = "0 / " + NTESTS;
-  fixLint.textContent = "prüft …"; fixLint.classList.add("run");
-  let i = 0;
-  const iv = setInterval(() => {
-    if (i >= NTESTS) { clearInterval(iv); fixDone(); if (fixAgain) fixAgain.disabled = false; return; }
-    if (BUGDOTS.has(i)) {                   // Bug-Test blitzt rot, wird dann grün
-      const t = ftTicks[i];
-      t.classList.add("bug");
-      setTimeout(() => { t.classList.remove("bug"); t.classList.add("pass"); }, 280);
-    } else ftTicks[i].classList.add("pass");
-    i++;
-    ftCount.textContent = i + " / " + NTESTS;
-    const ri = SOLVE_AT.indexOf(i);
-    if (ri >= 0 && fixRows[ri]) {
-      const row = fixRows[ri];
-      row.classList.remove("pending");
-      row.classList.add("flash");
-      setTimeout(() => row.classList.remove("flash"), 420);
-    }
-  }, 72);
-}
-if (fixAgain) fixAgain.addEventListener("click", runFix);
-/* vor dem ersten Lauf im „ungetesteten" Zustand zeigen (nur mit Bewegung) */
-if (!REDUCED && fixEl) {
-  fixRows.forEach(r => r.classList.add("pending"));
-  if (ftCount) ftCount.textContent = "0 / " + NTESTS;
-  if (fixLint) { fixLint.textContent = "—"; fixLint.classList.add("run"); }
-}
-
 /* Beide Animationen erst starten, wenn sie sichtbar werden */
 if (!REDUCED) {
   const io = new IntersectionObserver((en, obs) => {
     en.forEach(e => {
       if (!e.isIntersecting) return;
       if (e.target === race) runRace();
-      if (e.target === fixEl) runFix();
       if (e.target.id === "tr") runTr();
       if (e.target.id === "ops") {
         opsPoll();
@@ -1329,7 +1187,6 @@ if (!REDUCED) {
   io.observe(race);
   io.observe(document.getElementById("tr"));
   io.observe(document.getElementById("ops"));
-  if (fixEl) io.observe(fixEl);
 } else {
   lanes.forEach(l => {
     l.querySelector("i").style.width = "100%";
@@ -1344,7 +1201,6 @@ if (!REDUCED) {
   trSlide.style.opacity = "1";
   trPct.textContent = "100 %";
   trFramesLbl.textContent = `${KEEP.size} neu / ${FRAMES}`;
-  fixDone();
 }
 
 /* ============================================================
@@ -1541,31 +1397,6 @@ const STREETS = /*__STREETS__*/{"h":1.264,"L":[[0,[[0.295,1.051],[0.337,1.049]]]
       }
     });
   });
-})();
-
-/* 05 · IT-Sicht ⟷ Anlage: die zwei Schritte, die auseinandergehen, leuchten auf */
-(function () {
-  const phases = document.getElementById("phases");
-  if (!phases) return;
-  const btns = [...phases.querySelectorAll(".ph-switch button")];
-  const rows = [...phases.querySelectorAll(".phase")];
-  function apply(mode, flash) {
-    btns.forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
-    rows.forEach(p => {
-      const diff = p.dataset.diff === "1";
-      p.querySelector(".tx span").textContent = p.dataset[mode];
-      p.querySelector(".side").textContent = mode === "it" ? p.dataset.sideIt : p.dataset.sideOt;
-      p.classList.toggle("diff", diff);
-      p.classList.remove("it", "ot");
-      p.classList.add(diff && mode === "ot" ? "ot" : "it");
-      if (flash && diff) {
-        p.classList.add("flash");
-        setTimeout(() => p.classList.remove("flash"), 450);
-      }
-    });
-  }
-  btns.forEach(b => b.addEventListener("click", () => apply(b.dataset.mode, true)));
-  apply("it", false);
 })();
 
 </script>

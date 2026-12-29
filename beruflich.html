@@ -1,0 +1,2107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Berufliche Projekte von Tobias Knobloch: ISO-27001-Zertifizierung eines Kunden in der CISO-Rolle, Risikoanalyse nach IEC 62443, Rollouts in Fahrzeugwerken, ein Assessment-Produkt auf Basis von ISO/IEC 27001, eine beispielhafte Datenschutzprüfung, ein IT/OT-Notfallplan und überarbeitete PowerShell-Werkzeuge.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Tobias Knobloch · Beruflich">
+<meta property="og:description" content="ISMS und OT-Security: ISO-27001-Zertifizierung als CISO beim Kunden, Risikoanalyse nach IEC 62443, Rollouts in Fahrzeugwerken, Assessment-Produkt, Datenschutzprüfung.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tobiasknobloch.com/beruflich.html">
+<link rel="canonical" href="https://tobiasknobloch.com/beruflich.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128296;</text></svg>">
+<title>Tobias Knobloch · Beruflich</title>
+
+<style>
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --dark: #0C0C0E;
+  --paper: #EFEDE8;
+  --acc: #3D3DF5;
+  --bad: #C4463F;
+
+  /* Laufende Werte, vom Scroll-Handler gesetzt */
+  --ground: #0C0C0E;
+  --ink: #F4F2ED;
+  --ink-2: #82828C;
+  --rule: rgba(244,242,237,.15);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background .12s linear, color .12s linear;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+/* ============================================================
+   KOPFZEILE
+   ============================================================ */
+.top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 28px; font-size: 11.5px; letter-spacing: .13em;
+  font-weight: 500; mix-blend-mode: difference; color: #fff;
+}
+.top nav { display: flex; gap: 22px; }
+.top a { text-decoration: none; opacity: .62; transition: opacity .2s; }
+.top a:hover { opacity: 1; }
+.top .home { opacity: 1; }
+
+/* ============================================================
+   HERO — Typo-Vorhang (wie auf der privaten Seite)
+   ============================================================ */
+.hero { height: 150vh; position: relative; }
+.hero-fix {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.curtain {
+  position: relative; z-index: 3; width: 100%;
+  display: flex; flex-direction: column; align-items: center; pointer-events: none;
+}
+.curtain .ln {
+  font-size: clamp(46px, 12.4vw, 178px);
+  line-height: .82; font-weight: 800; letter-spacing: -.055em;
+  white-space: nowrap; will-change: transform, opacity;
+}
+.curtain .ln.dim { color: var(--ink-2); }
+
+.reveal {
+  position: absolute; z-index: 2; text-align: center; max-width: 560px;
+  padding: 0 28px; will-change: transform, opacity; opacity: 0;
+}
+.reveal .who {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+  color: var(--ink-2); margin-bottom: 20px;
+}
+.reveal p {
+  font-size: clamp(17px, 2.1vw, 23px); line-height: 1.45; margin: 0;
+  letter-spacing: -.015em; text-wrap: balance;
+}
+
+.hint {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  z-index: 4; font-family: var(--mono); font-size: 10px; letter-spacing: .2em;
+  color: var(--ink-2); display: flex; flex-direction: column; align-items: center; gap: 9px;
+}
+.hint em {
+  width: 1px; height: 26px; background: currentColor; font-style: normal;
+  transform-origin: top; animation: drop 2.4s ease-in-out infinite;
+}
+@keyframes drop {
+  0%, 100% { transform: scaleY(.25); opacity: .3; }
+  50% { transform: scaleY(1); opacity: .9; }
+}
+
+/* ============================================================
+   ABSCHNITTE
+   ============================================================ */
+.sec { padding: 104px 0 0; }
+.sec-hd {
+  display: flex; align-items: baseline; gap: 18px;
+  padding-bottom: 15px; border-bottom: 1px solid var(--rule); margin-bottom: 58px;
+}
+.sec-hd h2 {
+  font-size: 13px; letter-spacing: .17em; font-weight: 600;
+  text-transform: uppercase; margin: 0;
+}
+.sec-hd span { font-family: var(--mono); font-size: 11px; color: var(--ink-2); margin-left: auto; }
+
+.proj {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+  padding-bottom: 96px; align-items: center;
+}
+.proj:nth-child(even) .proj-art { order: -1; }
+.proj-no {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+  color: var(--acc); margin-bottom: 20px;
+}
+.proj h3 {
+  font-size: clamp(26px, 3.4vw, 40px); line-height: 1.04; font-weight: 700;
+  letter-spacing: -.035em; margin: 0 0 22px; text-wrap: balance;
+}
+.proj .prob {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  color: var(--ink-2); margin-bottom: 9px;
+}
+.proj p { font-size: 15.5px; line-height: 1.62; margin: 0 0 20px; max-width: 46ch; }
+.proj p.muted { color: var(--ink-2); }
+.proj .tags {
+  display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 26px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .09em; color: var(--ink-2);
+}
+.proj .tags span { border: 1px solid var(--rule); padding: 5px 9px; }
+.proj .go {
+  display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+  font-size: 13px; font-weight: 500; border-bottom: 1.5px solid var(--acc);
+  padding-bottom: 3px; transition: gap .2s;
+}
+.proj .go:hover { gap: 15px; }
+.proj .go em { font-style: normal; color: var(--acc); }
+.proj .note {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em;
+  color: var(--ink-2); border-left: 2px solid var(--rule);
+  padding-left: 11px; margin: 0; max-width: 42ch; line-height: 1.55;
+}
+.proj.tall { align-items: start; }
+.proj-art { position: relative; }
+.proj .art-note {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; line-height: 1.5;
+  color: var(--ink-2); margin: 10px 0 0; max-width: none; text-align: center;
+}
+
+/* Merkmalsliste: Zeile aufklappen, Klartext-Begründung */
+.spec { margin: 0 0 26px; max-width: 46ch; font-size: 13px; }
+.spec .row {
+  display: grid; grid-template-columns: 106px 1fr auto;
+  align-items: start; border-top: 1px solid var(--rule);
+  cursor: pointer; position: relative;
+}
+.spec dt {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-2); padding: 9px 12px 9px 0;
+}
+.spec dd { margin: 0; padding: 9px 0; line-height: 1.5; color: var(--ink); }
+.spec .row .tog {
+  grid-column: 3; align-self: center; padding-left: 12px;
+  font-family: var(--mono); font-size: 13px; line-height: 1; color: var(--ink-2);
+  transition: transform .28s ease, color .2s;
+}
+.spec .row:hover .tog, .spec .row:focus-visible .tog, .spec .row.open .tog { color: var(--acc); }
+.spec .row.open .tog { transform: rotate(45deg); }
+.spec .why {
+  grid-column: 1 / -1; margin: 0; padding: 0 0 0 12px;
+  max-height: 0; opacity: 0; overflow: hidden;
+  font-size: 12.5px; line-height: 1.55; color: var(--ink-2);
+  border-left: 2px solid var(--acc);
+  transition: max-height .32s ease, opacity .26s ease, padding .32s ease;
+}
+.spec .row:hover .why { max-height: 150px; opacity: 1; padding: 1px 0 12px 12px; }
+.spec .row.open .why { max-height: 220px; opacity: 1; padding: 1px 0 14px 12px; }
+.spec .row:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* Gemeinsamer Knopf für „nochmal“ */
+.again {
+  margin-top: 16px; font: inherit; font-family: var(--mono);
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-2); background: none; border: 1px solid var(--rule);
+  padding: 8px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: color .2s, border-color .2s;
+}
+.again:hover { color: var(--acc); border-color: var(--acc); }
+.again[disabled] { opacity: .4; cursor: default; }
+.again em { font-style: normal; }
+
+/* Umschalter (05 und 04) */
+.ph-switch { display: inline-flex; border: 1px solid var(--rule); margin-bottom: 22px; }
+.ph-switch button {
+  font: inherit; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  background: none; border: none; color: var(--ink-2); cursor: pointer; padding: 7px 13px;
+  transition: color .2s, background .2s;
+}
+.ph-switch button + button { border-left: 1px solid var(--rule); }
+.ph-switch button.on { background: var(--acc); color: #fff; }
+
+/* ============================================================
+   01 · CISO-Rolle — Drehscheibe zwischen allen Beteiligten
+   ============================================================ */
+.ciso { border: 1px solid var(--rule); font-family: var(--mono); font-size: 10.5px; }
+.cs-hd {
+  display: flex; justify-content: space-between; padding: 11px 14px;
+  border-bottom: 1px solid var(--rule); font-size: 10px; letter-spacing: .13em; color: var(--ink-2);
+}
+.cs-hd b { color: var(--acc); font-weight: 400; font-variant-numeric: tabular-nums; }
+.cs-svg { display: block; width: 100%; height: auto; padding: 14px 12px 8px; }
+.cs-node rect { fill: var(--ground); stroke: var(--rule); stroke-width: .3; transition: stroke .3s; }
+.cs-node text {
+  font-family: var(--mono); font-size: 2.6px; letter-spacing: .08em; fill: var(--ink-2);
+  text-anchor: middle; dominant-baseline: central; transition: fill .3s;
+}
+.cs-node.on rect { stroke: var(--acc); }
+.cs-node.on text { fill: var(--acc); }
+.cs-me rect { fill: var(--acc); stroke: var(--acc); }
+.cs-me text { fill: #fff; }
+.cs-me.solo rect { animation: cspulse 1.6s ease-in-out infinite; }
+@keyframes cspulse { 50% { opacity: .55; } }
+.cs-line { stroke: var(--rule); stroke-width: .35; transition: stroke .3s; }
+.cs-line.on { stroke: var(--acc); stroke-dasharray: 1.2 1; animation: csflow 1s linear infinite; }
+.cs-line.on.in { animation-direction: reverse; }
+@keyframes csflow { to { stroke-dashoffset: -2.2; } }
+.cs-lab {
+  font-family: var(--mono); font-size: 2.2px; letter-spacing: .08em; fill: var(--acc);
+  opacity: 0; transition: opacity .3s;
+}
+.cs-lab.on { opacity: 1; }
+.cs-steps { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--rule); }
+.cs-steps button {
+  font: inherit; font-size: 9px; letter-spacing: .06em; text-transform: uppercase;
+  background: none; border: none; border-left: 1px solid var(--rule); color: var(--ink-2);
+  padding: 10px 2px; cursor: pointer; transition: background .2s, color .2s;
+}
+.cs-steps button:first-child { border-left: none; }
+.cs-steps button:hover { color: var(--acc); }
+.cs-steps button.on { background: var(--acc); color: #fff; }
+.cs-info { border-top: 1px solid var(--rule); padding: 14px 14px 16px; min-height: 132px; }
+.cs-info .ci-hd { font-size: 10px; letter-spacing: .12em; color: var(--acc); margin-bottom: 8px; }
+.proj .cs-info p {
+  margin: 0; max-width: none; font-family: var(--sans);
+  font-size: 13px; line-height: 1.58; color: var(--ink-2);
+}
+.cs-cert {
+  display: inline-block; margin-top: 12px; border: 1px solid var(--acc); color: var(--acc);
+  padding: 5px 10px; font-size: 10px; letter-spacing: .12em; opacity: 0; transition: opacity .4s;
+}
+.cs-cert.on { opacity: 1; }
+@media (max-width: 520px) {
+  .cs-steps { grid-template-columns: repeat(3, 1fr); }
+  .cs-steps button:nth-child(4) { border-left: none; }
+  .cs-steps button:nth-child(n+4) { border-top: 1px solid var(--rule); }
+}
+
+/* ============================================================
+   02 · Risikoanalyse — Bauteil wählen, Risiko vorher → nachher
+   ============================================================ */
+.risk { border: 1px solid var(--rule); font-family: var(--mono); font-size: 10.5px; }
+.rk-hd, .rk-ft {
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; font-size: 10px; letter-spacing: .13em; color: var(--ink-2);
+}
+.rk-hd { border-bottom: 1px solid var(--rule); }
+.rk-hd b { color: var(--acc); font-weight: 400; }
+.rk-map { padding: 14px 14px 16px; }
+.rk-ext {
+  border: 1px dashed var(--ink-2); padding: 6px 12px; background: var(--ground);
+  font-size: 9.5px; letter-spacing: .12em; color: var(--ink-2);
+}
+.rk-zone { position: relative; border: 1px dashed var(--acc); }
+.rk-zone .zl {
+  position: absolute; top: -7px; left: 12px; background: var(--ground);
+  padding: 0 6px; font-size: 9px; letter-spacing: .12em; color: var(--acc); line-height: 14px;
+}
+.rk-node {
+  font: inherit; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--ground); color: var(--ink); border: 1px solid var(--rule);
+  padding: 7px 11px; cursor: pointer; position: relative;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.rk-node:hover { border-color: var(--acc); color: var(--acc); }
+.rk-node.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+
+/* Explosionszeichnung: oben Fernwartung + Conduit, darunter die Zone mit der Maschine */
+.xp-top { position: relative; height: 58px; }
+.xp-top .again { position: absolute; left: 0; top: 0; margin: 0; padding: 6px 10px; font-size: 9px; }
+.xp-top .rk-ext { position: absolute; right: 0; top: 0; }
+.xp-cd {
+  position: absolute; top: 27px; bottom: 0; left: var(--fwx, 80%);
+  width: 1px; background: var(--acc);
+}
+.xp-cd span {
+  position: absolute; right: 9px; top: 8px; white-space: nowrap;
+  font-size: 9px; letter-spacing: .1em; color: var(--acc);
+}
+.xp { display: block; width: 100%; height: auto; overflow: visible; }
+.xp polygon, .xp path { stroke: color-mix(in srgb, var(--ink) 58%, var(--ground)); stroke-width: .7; stroke-linejoin: round; }
+.xp .ft { fill: var(--ground); }
+.xp .fl { fill: color-mix(in srgb, var(--ink) 7%, var(--ground)); }
+.xp .fr { fill: color-mix(in srgb, var(--ink) 15%, var(--ground)); }
+.xp .dt { fill: none; stroke-width: .5; }
+.xp .dk { fill: color-mix(in srgb, var(--ink) 70%, var(--ground)); stroke: none; }
+.xp .gl polygon { fill-opacity: .28; }
+.xp .gl .dt { stroke-opacity: .6; }
+.xp .sec { cursor: pointer; }
+.xp .sec polygon, .xp .sec path { stroke: var(--acc); }
+.xp .sec .ft { fill: color-mix(in srgb, var(--acc) 9%, var(--ground)); }
+.xp .sec .fl { fill: color-mix(in srgb, var(--acc) 20%, var(--ground)); }
+.xp .sec .fr { fill: color-mix(in srgb, var(--acc) 34%, var(--ground)); }
+.xp .sec .dk { fill: var(--acc); }
+.xp .sec:hover polygon { stroke-width: 1.3; }
+.xp .sec.on .ft { fill: color-mix(in srgb, var(--acc) 62%, var(--ground)); }
+.xp .sec.on .fl { fill: color-mix(in srgb, var(--acc) 84%, var(--ground)); }
+.xp .sec.on .fr { fill: var(--acc); }
+.xp .sec.on .dt { stroke: #fff; }
+.xp .sec.on .dk { fill: #fff; }
+.xp .tr { stroke: var(--ink-2); stroke-width: .6; stroke-dasharray: 3 2.4; fill: none; }
+.xp .cdl { stroke: var(--acc); stroke-width: 1.4; }
+.xp .bl { transition: opacity .3s; }
+.xp .bl line { stroke: var(--ink-2); stroke-width: .6; }
+.xp .bl circle { r: 8.5px; fill: var(--ground); stroke: var(--ink-2); stroke-width: .8; }
+.xp .bl circle.dot { r: 1.4px; fill: var(--ink-2); stroke: none; }
+.xp .bl text {
+  font-family: var(--mono); font-size: 9px; fill: var(--ink-2);
+  text-anchor: middle; dominant-baseline: central;
+}
+.xp .bl.sec circle { stroke: var(--acc); }
+.xp .bl.sec circle.dot { fill: var(--acc); }
+.xp .bl.sec line { stroke: var(--acc); }
+.xp .bl.sec text { fill: var(--acc); }
+.xp .bl.on circle { fill: var(--acc); }
+.xp .bl.on text { fill: #fff; }
+
+/* Stückliste */
+.xp-bom { padding-top: 14px; }
+.xp-bh {
+  display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px;
+  font-size: 9px; letter-spacing: .12em; color: var(--ink-2);
+}
+.xp-bh i {
+  display: inline-block; width: 9px; height: 9px; margin-right: 6px; vertical-align: -1px;
+  background: color-mix(in srgb, var(--acc) 34%, var(--ground)); border: 1px solid var(--acc);
+}
+.xp-sec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.xp-sec .rk-node { text-align: left; padding: 7px 8px; display: flex; gap: 8px; align-items: center; }
+.xp-sec .rk-node b { font-weight: 400; color: var(--acc); }
+.xp-sec .rk-node.on b { color: #fff; }
+.proj p.xp-mech {
+  margin: 9px 0 0; max-width: none; font-family: var(--mono);
+  font-size: 9.5px; line-height: 1.55; letter-spacing: .04em; color: var(--ink-2);
+}
+
+.rk-list { border-top: 1px solid var(--rule); padding: 14px 14px 3px; min-height: 190px; }
+.rk-row { display: grid; grid-template-columns: 1fr 74px; gap: 3px 14px; padding-bottom: 12px; }
+.rk-row .tn { font-size: 11px; color: var(--ink); letter-spacing: .02em; }
+.rk-row .tn em { font-style: normal; font-size: 9.5px; letter-spacing: .06em; color: var(--acc); margin-left: 8px; white-space: nowrap; }
+.rk-row .tn em span { cursor: help; border-bottom: 1px dotted currentColor; }
+.rk-row .ms {
+  grid-column: 1; font-size: 10px; line-height: 1.45; color: var(--ink-2);
+  opacity: 0; transition: opacity .35s;
+}
+.rk-row.done .ms { opacity: 1; }
+.rk-row .mt { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: 2px; }
+.rk-row .mt i, .rk-ft i {
+  flex: 1; height: 9px; border: 1px solid var(--rule); font-style: normal;
+  transition: background .3s, border-color .3s;
+}
+.rk-row .mt i.pre, .rk-ft i.pre { background: var(--bad); border-color: var(--bad); }
+.rk-row .mt i.post, .rk-ft i.post { background: var(--acc); border-color: var(--acc); }
+.rk-fr { display: flex; gap: 4px; padding: 11px 14px; border-top: 1px solid var(--rule); }
+.rk-fr span {
+  flex: 1; text-align: center; border: 1px solid var(--rule); padding: 5px 0 4px;
+  font-size: 8.5px; letter-spacing: .05em; color: var(--ink-2); line-height: 1.3;
+  transition: border-color .25s, color .25s;
+}
+.rk-fr span b { display: block; font-weight: 400; font-size: 9.5px; }
+.rk-fr span.on { border-color: var(--acc); color: var(--acc); }
+.rk-ft { border-top: 1px solid var(--rule); justify-content: flex-start; gap: 16px; align-items: center; }
+.rk-ft span { display: inline-flex; align-items: center; gap: 7px; }
+.rk-ft i { display: inline-block; width: 18px; flex: none; }
+
+/* ============================================================
+   03 · Patchen in der Halle — Bestand, Einordnen, Verteilen, Stillstand
+   ============================================================ */
+.pw { border: 1px solid var(--rule); font-family: var(--mono); font-size: 10.5px; }
+.pw-hd {
+  display: flex; justify-content: space-between; gap: 10px; padding: 11px 14px;
+  border-bottom: 1px solid var(--rule); font-size: 10px; letter-spacing: .13em; color: var(--ink-2);
+}
+.pw-hd b { color: var(--acc); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pw-svg { display: block; width: 100%; height: auto; padding: 12px 12px 4px; }
+.pw-svg text { font-family: var(--mono); letter-spacing: .08em; }
+.pw-hall { fill: none; stroke: var(--rule); stroke-width: .3; }
+.pw-lab { font-size: 2.2px; fill: var(--ink-2); }
+.pw-sm { font-size: 1.9px; fill: var(--ink-2); }
+.pw-svg .acc { fill: var(--acc); }
+.pw-band { fill: var(--ink-2); opacity: .28; }
+.pw-srv rect { fill: var(--ground); stroke: var(--rule); stroke-width: .3; transition: stroke .3s; }
+.pw-srv line { stroke: var(--rule); stroke-width: .3; }
+.pw-srv text { font-size: 2.2px; fill: var(--ink-2); text-anchor: middle; dominant-baseline: central; transition: fill .3s; }
+.pw-srv.on rect { stroke: var(--acc); animation: cspulse 1.6s ease-in-out infinite; }
+.pw-srv.on text { fill: var(--acc); }
+.pw-dv .bx { fill: var(--ground); stroke: var(--ink-2); stroke-width: .3; transition: fill .35s, stroke .35s; }
+.pw-dv text { font-size: 2.4px; fill: var(--ink-2); text-anchor: middle; dominant-baseline: central; transition: fill .35s; }
+.pw-dv .bar { fill: var(--acc); }
+.pw-dv.new .bx, .pw-dv.hit .bx { stroke: var(--acc); }
+.pw-dv.new text, .pw-dv.hit text { fill: var(--acc); }
+.pw-dv.hit .bx { fill: color-mix(in srgb, var(--acc) 30%, var(--ground)); transition: none; }
+.pw-dv.ghost .bx { stroke-dasharray: .7 .6; }
+.pw-dv.cp .bx { stroke: var(--acc); fill: color-mix(in srgb, var(--acc) 16%, var(--ground)); }
+.pw-dv.cp text { fill: var(--acc); }
+.pw-dv.ch .bx { stroke: var(--ink); stroke-dasharray: .7 .6; }
+.pw-dv.ch text { fill: var(--ink); }
+.pw-dv.ca .bx { stroke: var(--bad); fill: color-mix(in srgb, var(--bad) 18%, var(--ground)); }
+.pw-dv.ca text { fill: var(--bad); }
+.pw-dv.done .bx { fill: var(--acc); stroke: var(--acc); }
+.pw-dv.done text { fill: #fff; }
+.pw-grp rect { fill: none; stroke: var(--ink-2); stroke-width: .25; stroke-dasharray: .7 .6; transition: stroke-width .3s; }
+.pw-grp text { font-size: 1.9px; fill: var(--ink-2); }
+.pw-grp.alt rect { stroke: var(--bad); }
+.pw-grp.alt text { fill: var(--bad); }
+.pw-grp.alt.seg rect { stroke-dasharray: none; stroke-width: .45; }
+.pw-sweep { stroke: var(--acc); stroke-width: .35; }
+.pw-walk { fill: none; stroke: var(--ink-2); stroke-width: .3; stroke-dasharray: .5 .8; stroke-linecap: round; }
+.pw-walker { fill: var(--ink); }
+.pw-week { opacity: .35; transition: opacity .4s; }
+.pw-week.on { opacity: 1; }
+.pw-cell { fill: var(--ink-2); opacity: .32; }
+.pw-cell.off { fill: none; stroke: var(--acc); stroke-width: .25; stroke-dasharray: .6 .5; opacity: 1; }
+.pw-tick, .pw-cur { stroke: var(--acc); }
+.pw-tick { stroke-width: .3; }
+.pw-cur { stroke-width: .5; }
+.pw-key {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 6px 14px 12px;
+  font-size: 9.5px; letter-spacing: .1em; color: var(--ink-2);
+}
+.pw-tally {
+  display: flex; flex-wrap: wrap; gap: 7px 18px; padding: 11px 14px 12px; border-top: 1px solid var(--rule);
+  font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+}
+.pw-tally span { display: inline-flex; align-items: center; }
+.pw-tally b { color: var(--ink); font-weight: 400; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.pw-tally i {
+  display: inline-block; width: 12px; height: 9px; margin-right: 7px; flex: none;
+  border: 1px solid var(--ink-2); font-style: normal;
+}
+.pw-tally i.s { border-color: var(--acc); }
+.pw-tally i.g { border-style: dashed; }
+.pw-tally i.p { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, var(--ground)); }
+.pw-tally i.h { border-color: var(--ink); border-style: dashed; }
+.pw-tally i.a { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--ground)); }
+.pw-tally i.b { border-color: var(--acc); box-shadow: inset 0 -3px 0 var(--acc); }
+.pw-tally i.d { border-color: var(--acc); background: var(--acc); }
+.pw-steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); }
+.pw-steps button {
+  font: inherit; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+  background: none; border: none; border-left: 1px solid var(--rule); color: var(--ink-2);
+  padding: 10px 4px 9px; cursor: pointer; transition: background .2s, color .2s;
+}
+.pw-steps button:first-child { border-left: none; }
+.pw-steps button small { display: block; font-size: 8.5px; letter-spacing: .06em; margin-top: 2px; opacity: .8; text-transform: none; }
+.pw-steps button:hover { color: var(--acc); }
+.pw-steps button.on { background: var(--acc); color: #fff; }
+.pw-info { border-top: 1px solid var(--rule); padding: 14px 14px 16px; min-height: 172px; }
+.pw-info .pi-hd { font-size: 10px; letter-spacing: .12em; color: var(--acc); margin-bottom: 8px; }
+.proj .pw-info p {
+  margin: 0; max-width: none; font-family: var(--sans);
+  font-size: 13px; line-height: 1.58; color: var(--ink-2);
+}
+
+/* ============================================================
+   04 · Health-Check — Antworten formen das Reifegrad-Netz
+   ============================================================ */
+.hc { border: 1px solid var(--rule); font-family: var(--mono); font-size: 10.5px; }
+.hc-hd {
+  display: flex; justify-content: space-between; padding: 11px 14px;
+  border-bottom: 1px solid var(--rule); font-size: 10px; letter-spacing: .13em; color: var(--ink-2);
+}
+.hc-hd b { color: var(--acc); font-weight: 400; font-variant-numeric: tabular-nums; }
+.hc-top {
+  display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center;
+  padding: 14px; border-bottom: 1px solid var(--rule);
+}
+.hc-radar { display: block; width: 100%; height: auto; overflow: visible; }
+.hc-radar .ring { fill: none; stroke: var(--rule); stroke-width: .6; }
+.hc-radar .ax { stroke: var(--rule); stroke-width: .6; }
+.hc-radar .shape { fill: rgba(61,61,245,.16); stroke: var(--acc); stroke-width: 1.3; stroke-linejoin: round; }
+.hc-radar .pt { fill: var(--acc); }
+.hc-radar text { font-family: var(--mono); font-size: 5.6px; letter-spacing: .08em; fill: var(--ink-2); }
+.hc-plan .lbl { font-size: 10px; letter-spacing: .13em; color: var(--ink-2); margin-bottom: 8px; }
+.hc-plan ol { list-style: none; margin: 0; padding: 0; min-height: 96px; }
+.hc-plan li {
+  display: grid; grid-template-columns: 50px 1fr; gap: 8px; padding: 6px 0;
+  border-top: 1px solid var(--rule); font-size: 10px; line-height: 1.45; color: var(--ink-2);
+  animation: hcin .4s ease;
+}
+.hc-plan li b { color: var(--acc); font-weight: 400; letter-spacing: .08em; }
+.hc-plan li.empty { grid-template-columns: 1fr; }
+@keyframes hcin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.hc-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center;
+  padding: 10px 14px; border-top: 1px solid var(--rule);
+}
+.hc-row:first-child { border-top: none; }
+.hc-row .ar { grid-column: 1 / -1; font-size: 9px; letter-spacing: .13em; color: var(--acc); }
+.hc-row .qt { font-family: var(--sans); font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+.hc-ans { display: inline-flex; border: 1px solid var(--rule); }
+.hc-ans button {
+  font: inherit; font-size: 9px; letter-spacing: .07em; text-transform: uppercase;
+  background: none; border: none; color: var(--ink-2); padding: 6px 8px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.hc-ans button + button { border-left: 1px solid var(--rule); }
+.hc-ans button:hover { color: var(--acc); }
+.hc-ans button.on { background: var(--acc); color: #fff; }
+
+/* ============================================================
+   05 · Datenschutz — Prüfweg und 72-Stunden-Uhr
+   06 · Playbook — teilt sich die Phasenleiste
+   ============================================================ */
+.phases { border: 1px solid var(--rule); padding: 24px 22px; font-family: var(--mono); }
+.phases .lbl { font-size: 10.5px; letter-spacing: .13em; color: var(--ink-2); margin-bottom: 22px; }
+.phase { display: flex; gap: 15px; align-items: flex-start; padding-bottom: 19px; position: relative; }
+.phase:last-child { padding-bottom: 0; }
+.phase::before { content: ""; position: absolute; left: 5px; top: 15px; bottom: -4px; width: 1px; background: var(--rule); }
+.phase:last-child::before { display: none; }
+.phase .dot {
+  width: 11px; height: 11px; border: 1px solid var(--acc); flex: 0 0 auto;
+  margin-top: 3px; position: relative; z-index: 2; background: var(--ground);
+  transition: background .3s;
+}
+.phase.it .dot { background: var(--acc); }
+.phase .tx { font-size: 11px; line-height: 1.45; }
+.phase .tx b { display: block; font-weight: 400; letter-spacing: .1em; margin-bottom: 4px; }
+.phase .tx span { color: var(--ink-2); font-size: 10.5px; transition: color .25s; }
+.phase .side {
+  margin-left: auto; font-size: 9.5px; letter-spacing: .1em; color: var(--ink-2);
+  border: 1px solid var(--rule); padding: 3px 7px; flex: 0 0 auto; white-space: nowrap;
+}
+.phase.ot .side, .phase.diff .side { color: var(--acc); border-color: var(--acc); }
+.phase.flash .tx span { color: var(--ink); }
+
+.dsv .phase.lit .dot { background: var(--acc); }
+.dsv .phase.alt .side { color: var(--bad); border-color: var(--bad); }
+.dsv .phase.alt .dot { border-color: var(--bad); }
+.dsv .phase.alt.lit .dot { background: var(--bad); }
+.dsv-clock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.dsv-clock i { height: 6px; background: var(--rule); position: relative; overflow: hidden; font-style: normal; }
+.dsv-clock i b {
+  position: absolute; inset: 0; width: 0; background: var(--acc);
+  transition: width .7s ease, background .3s;
+}
+.dsv-clock i.full b { width: 100%; }
+.dsv-clock i.due b { background: var(--bad); }
+.dsv-days {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+  font-size: 9px; letter-spacing: .1em; color: var(--ink-2); margin: 7px 0 22px;
+}
+.dsv-days span.due { color: var(--bad); }
+
+/* ============================================================
+   07 · alter Code, überarbeitet
+   ============================================================ */
+.golinks { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 26px; }
+.fix { border: 1px solid var(--rule); }
+.fix-hd, .fix-foot {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  color: var(--ink-2); padding: 12px 15px;
+}
+.fix-hd  { border-bottom: 1px solid var(--rule); }
+.fix-foot { border-top: 1px solid var(--rule); }
+.fix-foot b { color: var(--acc); font-weight: 600; }
+.fix-row {
+  padding: 13px 15px; border-top: 1px solid var(--rule);
+  font-size: 13px; line-height: 1.5; display: grid; gap: 4px;
+}
+.fix-row:first-of-type { border-top: none; }
+.fix-row s { color: var(--ink-2); text-decoration-thickness: 1px; }
+.fix-row b { font-weight: 600; transition: opacity .3s, color .3s; }
+.fix-row b::before { content: "→ "; color: var(--acc); }
+.fix-tests { padding: 12px 15px; border-top: 1px solid var(--rule); font-family: var(--mono); }
+.ft-hd { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .1em; color: var(--ink-2); margin-bottom: 9px; }
+.ft-dots { display: flex; gap: 3px; }
+.ft-dots i { flex: 1; height: 13px; border: 1px solid var(--rule); background: transparent; transition: background .18s, border-color .18s; }
+.ft-dots i.pass { background: #35B36A; border-color: #35B36A; }
+.ft-dots i.bug  { background: var(--bad); border-color: var(--bad); }
+.fix-row.pending s { text-decoration: none; color: var(--ink); }
+.fix-row.pending b { opacity: 0; }
+.fix-row.flash b { color: var(--acc); }
+#fixLint.run { color: var(--ink-2); }
+
+/* ============================================================
+   NACHWEISE, NEBENAN, FUSSZEILE
+   ============================================================ */
+.certs { padding-top: 8px; }
+.cert {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: baseline;
+  padding: 15px 0; border-top: 1px solid var(--rule);
+}
+.sec-hd + .cert { border-top: none; padding-top: 0; }
+.cert b { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--acc); letter-spacing: .1em; }
+.cert span { font-size: 15.5px; letter-spacing: -.01em; }
+.cert i {
+  font-style: normal; font-family: var(--mono); font-size: 10.5px;
+  letter-spacing: .08em; color: var(--ink-2); text-align: right;
+}
+.norms {
+  display: flex; gap: 7px; flex-wrap: wrap; margin-top: 30px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .09em; color: var(--ink-2);
+}
+.norms span { border: 1px solid var(--rule); padding: 5px 9px; }
+.norms span:first-child { border: none; padding-left: 0; }
+.norms + .norms { margin-top: 10px; }
+
+.next { border-top: 1px solid var(--rule); margin-top: 96px; padding: 78px 0 90px; }
+.next h3 {
+  font-size: clamp(26px, 4vw, 46px); font-weight: 800; letter-spacing: -.04em;
+  line-height: 1.02; margin: 0 0 16px; text-wrap: balance;
+}
+.next p { color: var(--ink-2); font-size: 15px; max-width: 48ch; margin: 0 0 26px; line-height: 1.6; }
+.next .go {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font-size: 13px; font-weight: 500; border: 1px solid var(--ink);
+  padding: 13px 22px; transition: background .2s, color .2s, gap .2s;
+}
+.next .go:hover { background: var(--ink); color: var(--ground); gap: 16px; }
+
+.foot {
+  border-top: 1px solid var(--rule); padding: 46px 0 60px;
+  display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--ink-2);
+}
+.foot a { text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+.foot a:hover { border-bottom-color: var(--acc); color: var(--ink); }
+.foot .links { display: flex; gap: 24px; flex-wrap: wrap; }
+
+@media (max-width: 820px) {
+  .proj { grid-template-columns: 1fr; gap: 32px; }
+  .proj:nth-child(even) .proj-art { order: 0; }
+  .spec { max-width: none; }
+  .spec .row { grid-template-columns: 1fr auto; }
+  .spec .row > dt { grid-column: 1; grid-row: 1; padding-bottom: 0; }
+  .spec .row .tog { grid-column: 2; grid-row: 1; align-self: start; padding-top: 9px; }
+  .spec .row > dd { grid-column: 1 / -1; grid-row: 2; padding-top: 4px; }
+  .spec .why { grid-row: 3; }
+  .hero { height: 132vh; }
+  .top nav { gap: 15px; }
+  .hc-top { grid-template-columns: 1fr; }
+  .hc-radar { max-width: 220px; margin: 0 auto; }
+  .cert { grid-template-columns: 52px 1fr; }
+  .cert i { grid-column: 2; text-align: left; }
+}
+@media (max-width: 520px) {
+  .wrap, .top { padding-left: 16px; padding-right: 16px; }
+  .top nav a:not(.home) { display: none; }
+  .xp-sec { grid-template-columns: repeat(2, 1fr); }
+  .xp .bl circle { r: 13px; }
+  .xp .bl text { font-size: 13px; }
+  .rk-fr span { font-size: 7.5px; }
+  .rk-fr span b { font-size: 8.5px; }
+  .hc-row { grid-template-columns: 1fr; }
+  .hc-row .hc-ans { justify-self: start; }
+  .phase { flex-wrap: wrap; }
+  .phase .side { margin-left: 26px; }
+  .pw-lab { font-size: 2.6px; }
+  .pw-sm, .pw-grp text { font-size: 2.3px; }
+  .pw-dv text { font-size: 2.8px; }
+  .pw-srv text { font-size: 2.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <span>TOBIAS KNOBLOCH</span>
+  <nav>
+    <a href="#projekte">PROJEKTE</a>
+    <a href="#nachweise">NACHWEISE</a>
+    <a href="index.html#hero" class="home">PRIVAT</a>
+    <a href="#kontakt">KONTAKT</a>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero">
+  <div class="hero-fix">
+    <div class="curtain" id="curtain">
+      <div class="ln dim">ZWISCHEN</div>
+      <div class="ln">NORM</div>
+      <div class="ln dim">UND</div>
+      <div class="ln">ANLAGE</div>
+    </div>
+    <div class="reveal" id="reveal">
+      <div class="who">TOBIAS KNOBLOCH · ISMS &amp; OT-SECURITY</div>
+      <p>Ich übersetze ISO/IEC 27001 und IEC 62443 in Maßnahmen, die auch dann halten, wenn die Anlage nicht stehen bleiben darf.</p>
+    </div>
+    <div class="hint" id="hint">SCROLLEN<em></em></div>
+  </div>
+</section>
+
+<!-- ===================== PROJEKTE ===================== -->
+<div class="wrap" id="hell">
+  <section class="sec" id="projekte">
+    <div class="sec-hd">
+      <h2>Sieben Sachen aus dem Beruf</h2>
+      <span>STAND OKTOBER 2026</span>
+    </div>
+
+    <!-- 01 -->
+    <article class="proj tall">
+      <div>
+        <div class="proj-no">01 — CISO AS A SERVICE</div>
+        <h3>Ein ISO-27001-Projekt ohne Leitung übernommen und bis zum Zertifikat geführt</h3>
+        <p>Bei einem Kunden meines letzten Arbeitgebers lief die Vorbereitung auf die Zertifizierung nach ISO/IEC 27001, als der IT-Leiter kündigte. Damit führte niemand mehr das Projekt. Im Rahmen von CISO as a Service habe ich die Rolle des CISO übernommen.</p>
+        <p class="muted">Ich habe die Risikoanalysen gemacht und die Dokumente für die Prüfung geschrieben. Die Management-Runden habe ich geleitet und den Zeitplan im Blick behalten. Technische Aufgaben gingen von mir an den IT-Dienstleister des Kunden, und wer in einem Fachbereich eine Frage zu ISO 27001 hatte, kam zuerst zu mir.</p>
+        <p class="muted">Beim internen Audit und beim Zertifizierungsaudit war ich dabei und habe die Fragen der Auditoren beantwortet. Am Ende hat der Kunde die Zertifizierung bestanden.</p>
+        <div class="tags"><span>ISO/IEC 27001</span><span>CISO AS A SERVICE</span><span>RISIKOANALYSE</span><span>ISMS-DOKUMENTATION</span><span>ZERTIFIZIERUNGSAUDIT</span></div>
+        <p class="note">Kundenmandat über meinen letzten Arbeitgeber. Den Kunden nenne ich nicht.</p>
+      </div>
+      <div class="proj-art">
+        <div class="ciso" id="ciso">
+          <div class="cs-hd"><span>MEINE ROLLE IM PROJEKT</span><b id="csStep">—</b></div>
+          <svg class="cs-svg" id="csSvg" viewBox="0 0 120 64" role="img" aria-label="Die CISO-Rolle als Drehscheibe zwischen Management, Fachbereichen, IT-Dienstleister und Auditoren"></svg>
+          <div class="cs-steps" id="csSteps" role="group" aria-label="Projektschritt wählen"></div>
+          <div class="cs-info" aria-live="polite">
+            <div class="ci-hd" id="csTitle"></div>
+            <p id="csText"></p>
+            <span class="cs-cert" id="csCert">✓ ZERTIFIKAT ERTEILT</span>
+          </div>
+        </div>
+        <button class="again" id="csAgain" type="button"><em>↻</em> Nochmal abspielen</button>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="proj tall">
+      <div>
+        <div class="proj-no">02 — RISIKOANALYSE NACH IEC 62443</div>
+        <h3>Eine Verpackungsmaschine, Bauteil für Bauteil auf Angriffswege durchgesehen</h3>
+        <p>Ein Maschinenbauer wollte wissen, wo eine seiner Verpackungsanlagen gegenüber IEC 62443-3-3 steht: Was ist für Security-Level 1 und 2 schon erfüllt, was fehlt noch? Die Maschine besteht aus Komponenten ganz verschiedener Hersteller, jede mit eigener Firmware und eigenen Zugängen.</p>
+        <p class="muted">Mit Unterstützung aus dem Security-Team des Maschinenbauers bin ich sie Komponente für Komponente durchgegangen: Industrie-Firewall, Switches, Steuerungen, Bedien-PC, RFID-Leser, Drucker und einiges mehr. Für jede habe ich festgehalten, auf welchen Wegen ein Angriff realistisch ist, wie wahrscheinlich er ist und was dann passiert. Dazu kam, welche Gegenmaßnahme bereits greift und welches Risiko danach übrig bleibt. Erst im Anschluss ging es an die Systemanforderungen der Norm, jede einzeln gegen den Ist-Zustand.</p>
+        <p class="muted">Am Ende gab es zwei Dokumente. Das eine geht an die Kunden des Maschinenbauers und beschreibt den Ist-Zustand. Das andere bleibt intern und zeigt, was bis Security-Level 2 noch fehlt und wie man die Lücken schließt.</p>
+        <div class="tags"><span>IEC 62443-3-3</span><span>SECURITY-LEVEL 1 / 2</span><span>RISIKOANALYSE</span><span>ZONEN &amp; CONDUITS</span><span>MASCHINENBAU</span></div>
+        <p class="note">Kundenauftrag über meinen damaligen Arbeitgeber, 2024. Rechts steht die Methode mit typischen Bedrohungen. Die echten Befunde bleiben beim Kunden.</p>
+      </div>
+      <div class="proj-art">
+        <div class="risk" id="risk">
+          <div class="rk-hd"><span>BAUTEIL ANKLICKEN</span><b id="rkSel">INDUSTRIE-FIREWALL</b></div>
+          <div class="rk-map xp-map" id="xpMap">
+            <div class="xp-top">
+              <button class="again" id="xpAgain" type="button"><em>↻</em> Nochmal zerlegen</button>
+              <div class="rk-ext">FERNWARTUNG · INTERNET</div>
+              <div class="xp-cd"><span>CONDUIT · VPN</span></div>
+            </div>
+            <div class="rk-zone xp-zone">
+              <span class="zl">ZONE MASCHINE</span>
+              <svg class="xp" id="xpSvg" role="img" aria-label="Explosionszeichnung einer Verpackungsmaschine. Im Scope von IEC 62443-3-3 liegen Industrie-Firewall, Switch und Steuerung im Schaltschrank, dazu Bedien-PC, RFID-Leser und Drucker. Haube, Gestell, Bänder und Schrankgehäuse sind Mechanik ohne Netzanschluss."></svg>
+            </div>
+            <div class="xp-bom">
+              <div class="xp-bh"><span>STÜCKLISTE</span><span><i></i>IM SCOPE VON 62443-3-3</span></div>
+              <div class="xp-sec">
+                <button class="rk-node on" type="button" data-k="fw" aria-pressed="true"><b>1</b>Industrie-Firewall</button>
+                <button class="rk-node" type="button" data-k="sw" aria-pressed="false"><b>2</b>Switch</button>
+                <button class="rk-node" type="button" data-k="plc" aria-pressed="false"><b>3</b>Steuerung</button>
+                <button class="rk-node" type="button" data-k="hmi" aria-pressed="false"><b>4</b>Bedien-PC</button>
+                <button class="rk-node" type="button" data-k="rfid" aria-pressed="false"><b>5</b>RFID-Leser</button>
+                <button class="rk-node" type="button" data-k="prt" aria-pressed="false"><b>6</b>Drucker</button>
+              </div>
+              <p class="xp-mech">7 Schutzhaube · 8 Gestell · 9 Zuführband · 10 Abführband · 11 Schaltschrank: Mechanik ohne Netzanschluss</p>
+            </div>
+          </div>
+          <div class="rk-list" id="rkList" aria-live="polite"></div>
+          <div class="rk-fr" id="rkFr">
+            <span title="Identifikation und Authentisierung"><b>FR 1</b>IAC</span>
+            <span title="Nutzungskontrolle"><b>FR 2</b>UC</span>
+            <span title="Systemintegrität"><b>FR 3</b>SI</span>
+            <span title="Vertraulichkeit der Daten"><b>FR 4</b>DC</span>
+            <span title="Eingeschränkter Datenfluss"><b>FR 5</b>RDF</span>
+            <span title="Reaktion auf Ereignisse"><b>FR 6</b>TRE</span>
+            <span title="Verfügbarkeit"><b>FR 7</b>RA</span>
+          </div>
+          <div class="rk-ft"><span>RISIKO</span><span><i class="pre"></i>vorher</span><span><i class="post"></i>nach Maßnahme</span></div>
+        </div>
+        <p class="art-note">Schema mit typischen Bedrohungen, vereinfacht bewertet.</p>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="proj">
+      <div>
+        <div class="proj-no">03 — ROLLOUTS IN WERKEN</div>
+        <h3>Updates für Rechner, an denen eine Fertigungslinie hängt</h3>
+        <p>In einem Fahrzeugwerk stehen hunderte Rechner direkt an den Anlagen: Bedien-PCs, Diagnose- und Engineering-Rechner. Die brauchen Sicherheitsupdates wie jeder Büro-PC. Nur darf keiner davon einfach nachts neu starten, und manche laufen noch auf Systemen, für die es offiziell nichts mehr gibt.</p>
+        <p class="muted">Die Werke nutzen dafür eine Industrie-Software für Patch- und Asset-Management, ondeso SR. Ich habe sie in Werken eingeführt: Infrastruktur prüfen, Server und Datenbank aufsetzen, Clients ausrollen, die Leute im Werk einweisen, alles dokumentieren. Welche Geräte in einer Halle überhaupt laufen, verrät kein Handbuch. Das herauszufinden hat in Holýšov und Tramagal viele Stunden gekostet.</p>
+        <div class="tags"><span>ONDESO SR</span><span>PATCHMANAGEMENT</span><span>ASSET-MANAGEMENT</span><span>SQL SERVER</span><span>OT-NETZE</span></div>
+        <p class="note">Kundenprojekte über meine damaligen Arbeitgeber, 2021 bis 2023. Expertenstatus für ondeso SR seit 2021.</p>
+      </div>
+      <div class="proj-art">
+        <div class="pw" id="pw">
+          <div class="pw-hd"><span>EINE HALLE, SCHEMATISCH</span><b id="pwStat">—</b></div>
+          <svg class="pw-svg" id="pwSvg" viewBox="0 0 120 64" role="img" aria-label="Schema einer Werkhalle mit drei Linien und 20 Rechnern. Der Bestand ergibt sich aus Asset-Liste, Netzscan und Rundgang. Danach werden die Rechner eingeordnet: patchbar, nur über den Hersteller, ohne Support. Updates werden in der laufenden Woche verteilt und erst im Stillstand am Wochenende installiert."></svg>
+          <div class="pw-key"><span>B · Bedien-PC</span><span>D · Diagnose-Rechner</span><span>E · Engineering-Rechner</span></div>
+          <div class="pw-tally" id="pwTally"></div>
+          <div class="pw-steps" id="pwSteps" role="group" aria-label="Schritt wählen"></div>
+          <div class="pw-info" aria-live="polite">
+            <div class="pi-hd" id="pwTitle"></div>
+            <p id="pwText"></p>
+          </div>
+        </div>
+        <p class="art-note">Schema einer Halle, vereinfacht. Stückzahlen und Schichtplan sind Beispiele.</p>
+        <button class="again" id="pwAgain" type="button"><em>↻</em> Nochmal abspielen</button>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="proj tall">
+      <div>
+        <div class="proj-no">04 — ASSESSMENT-PRODUKT</div>
+        <h3>Ein Fragenkatalog, der zeigt, wo eine Produktion sicherheitstechnisch steht</h3>
+        <p>Gedacht war der Health-Check für Fertiger, die keinen Überblick über die Netze in ihrer Halle haben und niemanden, der sich hauptamtlich darum kümmert. Für sie wäre ein ausgewachsenes Audit als erster Schritt zu groß. Entwickelt haben wir ihn bei meinem damaligen Arbeitgeber als festes Produkt.</p>
+        <p class="muted">Mein Teil war die fachliche Grundlage: welche Frameworks taugen, und wie daraus Fragen werden, die auch die Instandhaltung beantworten kann. Der Katalog stützt sich auf ISO/IEC 27001, das NIST Cybersecurity Framework und IEC 62443. In der fertigen Fassung stehen rund 200 Fragen in fünf Bereichen.</p>
+        <div class="prob">ABLAUF</div>
+        <dl class="spec">
+          <div class="row" role="button" tabindex="0" aria-expanded="false">
+            <dt>Kick-off</dt><dd>Vorab eine Checkliste, wer dabei sein muss</dd>
+            <span class="tog" aria-hidden="true">+</span>
+            <p class="why">Eingeladen wird über die IT hinaus. Die Leitfrage dafür: Wo klingelt das Telefon, wenn die Anlage steht? Wer sie dann instand setzt, gehört an den Tisch.</p>
+          </div>
+          <div class="row" role="button" tabindex="0" aria-expanded="false">
+            <dt>Analyse</dt><dd>Fachfragen an die Leute, die es wirklich wissen</dd>
+            <span class="tog" aria-hidden="true">+</span>
+            <p class="why">Wer betreut die Firewall, das Netzwerk, das Active Directory, die Backups? Solche Fragen gehen an die Leute, die das täglich machen.</p>
+          </div>
+          <div class="row" role="button" tabindex="0" aria-expanded="false">
+            <dt>Bewertung</dt><dd>Jede Antwort nach festem Punkteschema</dd>
+            <span class="tog" aria-hidden="true">+</span>
+            <p class="why">Dadurch wird das Ergebnis vergleichbar: zwischen Betrieben und beim selben Betrieb über die Zeit.</p>
+          </div>
+          <div class="row" role="button" tabindex="0" aria-expanded="false">
+            <dt>Ergebnis</dt><dd>Stand auf einen Blick, dazu ein Maßnahmenplan mit Prioritäten</dd>
+            <span class="tog" aria-hidden="true">+</span>
+            <p class="why">Die Präsentation ist ausdrücklich kein Verkaufstermin. Der Kunde soll mit einer Liste rausgehen, die er selbst abarbeiten kann. Oben steht dann zum Beispiel: Admin-Passwort am Router ändern. Darunter: Backups öfter als einmal im Jahr.</p>
+          </div>
+        </dl>
+        <div class="tags"><span>ISO/IEC 27001</span><span>NIST CSF</span><span>IEC 62443</span><span>REIFEGRAD</span><span>PRODUKTENTWICKLUNG</span></div>
+        <p class="note">Das Produkt gehört meinem damaligen Arbeitgeber. Deshalb steht hier nur, wie es aufgebaut ist. Der Katalog selbst bleibt dort.</p>
+      </div>
+      <div class="proj-art">
+        <div class="hc" id="hc">
+          <div class="hc-hd"><span>5 VON RUND 200 FRAGEN</span><b id="hcScore">0 / 5</b></div>
+          <div class="hc-top">
+            <svg class="hc-radar" id="hcRadar" viewBox="-70 -54 140 112" role="img" aria-label="Reifegrad in fünf Bereichen"></svg>
+            <div class="hc-plan">
+              <div class="lbl">MASSNAHMENPLAN</div>
+              <ol id="hcPlan"></ol>
+            </div>
+          </div>
+          <div id="hcRows"></div>
+        </div>
+        <p class="art-note">Antworten anklicken. Die Werte gehören zu einem ausgedachten Betrieb.</p>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="proj">
+      <div>
+        <div class="proj-no">05 — DATENSCHUTZ</div>
+        <h3>Kalender, die mehr zeigten als „gebucht“</h3>
+        <p>Im Dezember 2024 kam eine Meldung: Einzelne Outlook-Kalender waren so freigegeben, dass Kollegen nicht nur „gebucht“ sahen, sondern den kompletten Termin. Das kann eine Datenschutzverletzung sein. Ob eine Meldung nötig ist, muss dann schnell klar sein, denn die DSGVO verlangt sie unverzüglich und möglichst binnen 72 Stunden.</p>
+        <p class="muted">Den Prüfbericht habe ich am nächsten Tag geschrieben. Der Melder hatte stichprobenartig Termine geöffnet, darin standen nur terminbezogene Angaben. Mein Ergebnis: ein Verstoß gegen die eigene Vorgabe, aber keine Verletzung des Schutzes personenbezogener Daten. Eine Meldung an die Aufsicht war damit nicht nötig. Abgestellt wurde es trotzdem. Die Standardeinstellung der IT war richtig, abgewichen waren Einzelne. Es ging eine Rundmail raus: Freigaben auf den Standard zurückstellen und Ausnahmen mit den Vorgesetzten klären.</p>
+        <div class="tags"><span>DSGVO ART. 33</span><span>ISMS</span><span>PRÜFBERICHT</span><span>OUTLOOK</span></div>
+        <p class="note">Interner Vorgang bei meinem damaligen Arbeitgeber. Personen und Inhalte bleiben draußen.</p>
+      </div>
+      <div class="proj-art">
+        <div class="phases dsv" id="dsv">
+          <div class="lbl">MELDEFRIST · <span id="dsvState">ENTSCHIEDEN AN TAG 2</span></div>
+          <div class="ph-switch" role="group" aria-label="Ablauf wählen">
+            <button type="button" class="on" data-mode="real">So war es</button>
+            <button type="button" data-mode="what">Gedankenspiel</button>
+          </div>
+          <div class="dsv-clock" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          <div class="dsv-days"><span>TAG 1 · MELDUNG</span><span>TAG 2 · BERICHT</span><span id="dsvD3">TAG 3</span></div>
+          <div class="phase" data-diff="0"
+               data-real="Kalender zeigen Kollegen den ganzen Termin statt nur „gebucht“." data-side-real="04.12."
+               data-what="Kalender zeigen Kollegen den ganzen Termin statt nur „gebucht“." data-side-what="GLEICH">
+            <span class="dot"></span><span class="tx"><b>MELDUNG</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="0"
+               data-real="Welche Kalender, welche Inhalte, wer konnte sie sehen?" data-side-real="EINGRENZEN"
+               data-what="Welche Kalender, welche Inhalte, wer konnte sie sehen?" data-side-what="GLEICH">
+            <span class="dot"></span><span class="tx"><b>UMFANG</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="1"
+               data-real="Termine stichprobenartig geöffnet: nur terminbezogene Angaben." data-side-real="STICHPROBE"
+               data-what="In den Terminen stehen Personalgespräche, mit Namen und Anlass." data-side-what="SENSIBEL">
+            <span class="dot"></span><span class="tx"><b>STICHPROBE</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="1"
+               data-real="Verstoß gegen die eigene Vorgabe: ja. Schutz personenbezogener Daten verletzt: nein." data-side-real="KEINE MELDUNG"
+               data-what="Verletzung des Schutzes personenbezogener Daten, mit Risiko für die Betroffenen." data-side-what="MELDEPFLICHT">
+            <span class="dot"></span><span class="tx"><b>BEWERTUNG</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="1"
+               data-real="IT-Standard geprüft, der stimmt. Rundmail: zurück auf den Standard, Ausnahmen mit Vorgesetzten klären." data-side-real="RUNDMAIL"
+               data-what="Freigaben sofort zurücknehmen, Datenschutzbeauftragten einbinden." data-side-what="SOFORT">
+            <span class="dot"></span><span class="tx"><b>ABSTELLEN</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="1"
+               data-real="Prüfbericht ins Datenschutz-Managementsystem, nachvollziehbar für später." data-side-real="05.12."
+               data-what="Meldung an die Aufsicht möglichst binnen 72 Stunden, bei hohem Risiko auch die Betroffenen informieren (Art. 34)." data-side-what="AUFSICHT">
+            <span class="dot"></span><span class="tx"><b>DOKUMENTIEREN</b><span></span></span><span class="side"></span></div>
+        </div>
+        <p class="art-note">„Gedankenspiel“ zeigt, was bei sensiblen Inhalten anders gelaufen wäre.</p>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="proj">
+      <div>
+        <div class="proj-no">06 — PLAYBOOK</div>
+        <h3>Notfallplan für Büro-IT und Anlagen gleichzeitig</h3>
+        <p>In der Büro-IT nimmt man ein System im Zweifel vom Netz. An einer laufenden Anlage kann genau das teurer werden als der Vorfall selbst. Die Playbooks, die man so findet, kennen aber immer nur eine der beiden Seiten.</p>
+        <p class="muted">Also habe ich einen Ablauf geschrieben, der beide abdeckt: welche Schritte gleich bleiben, welche in der Anlagensteuerung anders laufen, und an welchen Stellen sich die zwei Seiten abstimmen müssen, bevor jemand einen Schalter umlegt.</p>
+        <p class="muted">Wie es nach einem echten Vorfall weitergeht, kenne ich aus dem Kundenbetrieb: Bei meinem letzten Arbeitgeber habe ich nach Sicherheitsvorfällen den laufenden IT-Betrieb unterstützt.</p>
+        <div class="tags"><span>INCIDENT RESPONSE</span><span>OT/ICS</span><span>ÖFFENTLICH</span></div>
+        <a class="go" href="https://github.com/AzmodanLord0fSin/it-ot-incident-response-playbook" target="_blank" rel="noopener"><em>→</em> Auf GitHub ansehen</a>
+      </div>
+      <div class="proj-art">
+        <div class="phases" id="phases">
+          <div class="lbl">DERSELBE VORFALL: WELCHE SCHRITTE AUSEINANDERGEHEN</div>
+          <div class="ph-switch" role="group" aria-label="Sichtweise wählen">
+            <button type="button" class="on" data-mode="it">IT-Sicht</button>
+            <button type="button" data-mode="ot">Anlage</button>
+          </div>
+          <div class="phase" data-diff="0"
+               data-it="Meldung prüfen, Umfang eingrenzen." data-side-it="GLEICH"
+               data-ot="Meldung prüfen, Umfang eingrenzen." data-side-ot="GLEICH">
+            <span class="dot"></span><span class="tx"><b>ERKENNEN</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="1"
+               data-it="Betroffenes System sofort vom Netz. Die Ausbreitung zu stoppen geht vor." data-side-it="SOFORT"
+               data-ot="Nicht einfach trennen. Ein Not-Aus kann teurer sein als der Vorfall, deshalb erst die Freigabe holen." data-side-ot="ERST FREIGABE">
+            <span class="dot"></span><span class="tx"><b>EINDÄMMEN</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="1"
+               data-it="Neu aufsetzen, sauberes Backup zurückspielen, patchen." data-side-it="DIREKT"
+               data-ot="Im laufenden Betrieb oft nicht patchbar. Das Update wartet aufs Wartungsfenster." data-side-ot="WARTUNGSFENSTER">
+            <span class="dot"></span><span class="tx"><b>BESEITIGEN</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="0"
+               data-it="Stufenweise zurück, mit Prüfpunkten auf beiden Seiten." data-side-it="GLEICH"
+               data-ot="Stufenweise anfahren, mit Prüfpunkten auf beiden Seiten." data-side-ot="GLEICH">
+            <span class="dot"></span><span class="tx"><b>WIEDERANLAUF</b><span></span></span><span class="side"></span></div>
+          <div class="phase" data-diff="0"
+               data-it="Was hat gefehlt, was kommt ins Playbook." data-side-it="GLEICH"
+               data-ot="Was hat gefehlt, was kommt ins Playbook." data-side-ot="GLEICH">
+            <span class="dot"></span><span class="tx"><b>NACHBEREITEN</b><span></span></span><span class="side"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 07 -->
+    <article class="proj">
+      <div>
+        <div class="proj-no">07 — POWERSHELL-WERKZEUGE</div>
+        <h3>Meinen eigenen Code von 2016 bis 2022 nochmal richtig gemacht</h3>
+        <p>Das Älteste auf meinem GitHub sind PowerShell-Skripte aus meiner Zeit im OT-Security-Support: Endpoints härten, Asset-Inventar erheben. Damals zählte nur, dass sie taten, was sie sollten. Wie sie gebaut waren, war egal, und sauber liefen sie nie: tote Funktionsaufrufe, alles in einer Datei, kein einziger Test.</p>
+        <p class="muted">Statt sie zu verstecken, habe ich mich nochmal drangesetzt. Das größte war eine Klick-Oberfläche für den Helpdesk mit 414 Zeilen in einer einzigen Datei. Die habe ich so weit auseinandergezogen, bis die eigentliche Arbeit vom Fenster-Drumherum getrennt war und ich sie endlich testen konnte. Bei den kleineren Skripten kamen beim genauen Hinschauen echte Fehler raus: eine Abfrage, die immer „ja“ sagte, ein Feld, das leer blieb, weil ich damals die falsche Stelle ausgelesen hatte.</p>
+        <div class="tags"><span>POWERSHELL</span><span>PESTER</span><span>GITHUB ACTIONS</span><span>PSSCRIPTANALYZER</span><span>CIM</span></div>
+        <div class="golinks">
+          <a class="go" href="https://github.com/AzmodanLord0fSin/All-in-One" target="_blank" rel="noopener"><em>→</em> All-in-One</a>
+          <a class="go" href="https://github.com/AzmodanLord0fSin/Collect-Asset-Info" target="_blank" rel="noopener"><em>→</em> Collect-Asset-Info</a>
+        </div>
+        <p class="note">Das sind alte Helpdesk-Werkzeuge und keine Produkte. Mir ging es darum, sie nicht so liegen zu lassen.</p>
+      </div>
+      <div class="proj-art">
+        <div class="fix" id="fix">
+          <div class="fix-hd"><span>EIGENER CODE, ÜBERARBEITET</span><span>2016–2022 → 2026</span></div>
+          <div class="fix-row" data-bug="1"><s>Aufruf einer Funktion, die es nie gab</s><b>Bug gefunden, entfernt</b></div>
+          <div class="fix-row" data-bug="1"><s>Eine Bedingung, die immer wahr war</s><b>zweiter echter Bug behoben</b></div>
+          <div class="fix-row"><s>Eine 414-Zeilen-Datei, kein Test</s><b>Logik in Modulen, 26 Tests</b></div>
+          <div class="fix-row"><s>Lief nur auf altem Windows</s><b>CI gegen PowerShell 5.1 &amp; 7</b></div>
+          <div class="fix-tests" id="fixTests">
+            <div class="ft-hd"><span>PESTER · TESTS</span><span id="ftCount">26 / 26 grün</span></div>
+            <div class="ft-dots" id="ftDots"></div>
+          </div>
+          <div class="fix-foot"><span>PSScriptAnalyzer</span><b id="fixLint">0 Befunde</b></div>
+        </div>
+        <button class="again" id="fixAgain" type="button"><em>↻</em> Nochmal prüfen</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== NACHWEISE ===================== -->
+  <section class="sec certs" id="nachweise">
+    <div class="sec-hd">
+      <h2>Nachweise</h2>
+      <span>ZERTIFIKATE</span>
+    </div>
+    <div class="cert"><b>2023</b><span>Industrial Cybersecurity Level 1 (Foundation), IEC 62443</span><i>TÜV SÜD AKADEMIE</i></div>
+    <div class="cert"><b>2023</b><span>ISMS ISO/IEC 27001:2022 Foundation</span><i>ICO</i></div>
+    <div class="cert"><b>2021</b><span>ondeso SR Expert</span><i>ONDESO</i></div>
+    <div class="cert"><b>2016</b><span>MCSA/MCSE Windows Server Administrator</span><i>LUTZ &amp; GRUB AG</i></div>
+    <div class="norms"><span>DAMIT ARBEITE ICH</span><span>ISO/IEC 27001</span><span>IEC 62443</span><span>NIST CSF</span><span>TISAX</span><span>NIS2</span></div>
+    <div class="norms"><span>IM BETRIEB</span><span>MICROSOFT 365</span><span>ENTRA ID</span><span>EXCHANGE ONLINE</span><span>INCIDENT- &amp; PROBLEM-MANAGEMENT</span></div>
+  </section>
+
+  <section class="next">
+    <h3>Privat baue ich auch Sachen.</h3>
+    <p>Auf der privaten Seite stehen Programme, die ich für mich selbst gebaut habe, zum Beispiel eine Fahrradkarte mit Nebel drüber oder ein Werkzeug, das Vorlesungen samt Folien zu Text macht.</p>
+    <a class="go" href="index.html#hero">Zur privaten Seite <em>→</em></a>
+  </section>
+
+  <footer class="foot" id="kontakt">
+    <span>© 2026 TOBIAS KNOBLOCH</span>
+    <div class="links">
+      <a href="mailto:bewerbung@tobiasknobloch.com">E-MAIL</a>
+      <a href="index.html#hero">PRIVAT</a>
+    </div>
+    <span>KARLSRUHE</span>
+  </footer>
+</div>
+
+<script>
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement;
+const SVGNS = "http://www.w3.org/2000/svg";
+
+function svgEl(tag, attrs, parent) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+
+/* ============================================================
+   Hero — Vorhang öffnet sich, danach wechselt der Grund auf Papier
+   ============================================================ */
+const hero    = document.getElementById("hero");
+const curtain = document.getElementById("curtain");
+const reveal  = document.getElementById("reveal");
+const hint    = document.getElementById("hint");
+const lines   = [...curtain.children];
+const dirs    = [-1, 1, -1, 1];
+let queued = false;
+
+function choreo() {
+  queued = false;
+  const b = hero.getBoundingClientRect();
+  const travel = hero.offsetHeight - innerHeight;
+  const t = travel > 0 ? Math.max(0, Math.min(1, -b.top / travel)) : 0;
+  const p = Math.min(1, t / 0.6);
+  const q = Math.max(0, Math.min(1, (t - 0.45) / 0.4));
+
+  lines.forEach((ln, i) => {
+    const spread = (i === 1 || i === 2) ? 96 : 68;
+    ln.style.transform = `translateX(${dirs[i] * p * spread}vw)`;
+    ln.style.opacity = String(1 - p * 0.85);
+  });
+  reveal.style.opacity = String(q);
+  reveal.style.transform = `translateY(${(1 - q) * 26}px)`;
+  hint.style.opacity = String(Math.max(0, 1 - p * 2.6));
+
+  const hb = document.getElementById("hell").getBoundingClientRect();
+  const g = Math.max(0, Math.min(1, (innerHeight - hb.top) / (innerHeight * 0.55)));
+  root.style.setProperty("--ground", `color-mix(in srgb, #EFEDE8 ${Math.round(g * 100)}%, #0C0C0E)`);
+  root.style.setProperty("--ink",   g > .5 ? "#12120F" : "#F4F2ED");
+  root.style.setProperty("--ink-2", g > .5 ? "#767268" : "#82828C");
+  root.style.setProperty("--rule",  g > .5 ? "rgba(18,18,15,.16)" : "rgba(244,242,237,.15)");
+}
+
+if (!REDUCED) {
+  addEventListener("scroll", () => {
+    if (!queued) { queued = true; requestAnimationFrame(choreo); }
+  }, { passive: true });
+  addEventListener("resize", choreo, { passive: true });
+  choreo();
+} else {
+  root.style.setProperty("--ground", "#EFEDE8");
+  root.style.setProperty("--ink", "#12120F");
+  root.style.setProperty("--ink-2", "#767268");
+  root.style.setProperty("--rule", "rgba(18,18,15,.16)");
+  reveal.style.opacity = "1";
+  hint.style.display = "none";
+  lines.forEach(l => l.style.opacity = ".12");
+}
+
+/* Animationen erst starten, wenn sie ins Bild kommen */
+const STARTERS = new Map();
+const io = REDUCED ? null : new IntersectionObserver((en, obs) => {
+  en.forEach(e => {
+    if (!e.isIntersecting) return;
+    const fn = STARTERS.get(e.target);
+    if (fn) fn();
+    obs.unobserve(e.target);
+  });
+}, { threshold: .35 });
+function onVisible(el, fn) {
+  if (!el) return;
+  if (REDUCED) return;
+  STARTERS.set(el, fn);
+  io.observe(el);
+}
+
+/* Merkmalslisten: Hover zeigt Vorschau (CSS), Klick pinnt */
+document.querySelectorAll(".spec .row").forEach(row => {
+  const toggle = () => {
+    const open = row.classList.toggle("open");
+    row.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  row.addEventListener("click", toggle);
+  row.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+  });
+});
+
+/* ============================================================
+   01 · CISO-Rolle — sechs Schritte; aktive Verbindungen zeigen,
+   mit wem gerade gearbeitet wird (out = von mir, in = zu mir)
+   ============================================================ */
+(function () {
+  const el = document.getElementById("ciso");
+  if (!el) return;
+  const svg = document.getElementById("csSvg");
+  const ME = { x: 46, y: 27, w: 28, h: 10 };
+  const NODES = {
+    mg: { label: "MANAGEMENT",       x: 45, y: 2,  w: 30, h: 8, from: [60, 27], to: [60, 10], lab: [62, 19.5, "start"] },
+    fb: { label: "FACHBEREICHE",     x: 1,  y: 28, w: 30, h: 8, from: [46, 32], to: [31, 32], lab: [38.5, 30.2, "middle"] },
+    it: { label: "IT-DIENSTLEISTER", x: 89, y: 28, w: 30, h: 8, from: [74, 32], to: [89, 32], lab: [81.5, 30.2, "middle"] },
+    au: { label: "AUDITOREN",        x: 45, y: 54, w: 30, h: 8, from: [60, 37], to: [60, 54], lab: [62, 46.5, "start"] },
+  };
+  const STEPS = [
+    { b: "Übernahme", t: "ÜBERNAHME", on: {},
+      text: "Der IT-Leiter des Kunden hatte gekündigt, und das Zertifizierungsprojekt hatte niemanden mehr, der es führte. Ich habe es übernommen, mitsamt dem Zeitrahmen bis zum Audit." },
+    { b: "Risiken", t: "RISIKOANALYSE", on: {},
+      text: "Die Risikoanalysen für das ISMS habe ich selbst gemacht." },
+    { b: "Dokumente", t: "DOKUMENTATION", on: {},
+      text: "Die Dokumente für die Prüfung nach ISO/IEC 27001 habe ich geschrieben." },
+    { b: "Steuerung", t: "STEUERUNG", on: { mg: ["out", "RUNDEN"], it: ["out", "AUFGABEN"], fb: ["in", "FRAGEN"] },
+      text: "Ich habe die Management-Runden geleitet und technische Aufgaben an den IT-Dienstleister des Kunden übergeben. Für alle Fachbereiche war ich die erste Anlaufstelle zu ISO 27001." },
+    { b: "Int. Audit", t: "INTERNES AUDIT", on: { au: ["in", "FRAGEN"] },
+      text: "Beim internen Audit war ich dabei und habe die Fragen beantwortet." },
+    { b: "Zertifikat", t: "ZERTIFIZIERUNGSAUDIT", on: { au: ["in", "FRAGEN"] }, cert: true,
+      text: "Beim Zertifizierungsaudit genauso. Der Kunde hat die Zertifizierung bestanden." },
+  ];
+
+  /* Linien zuerst, damit die Kästen darüber liegen */
+  for (const k in NODES) {
+    const n = NODES[k];
+    n.line = svgEl("line", { class: "cs-line", x1: n.from[0], y1: n.from[1], x2: n.to[0], y2: n.to[1] }, svg);
+    n.labEl = svgEl("text", { class: "cs-lab", x: n.lab[0], y: n.lab[1], "text-anchor": n.lab[2] }, svg);
+  }
+  for (const k in NODES) {
+    const n = NODES[k];
+    n.g = svgEl("g", { class: "cs-node" }, svg);
+    svgEl("rect", { x: n.x, y: n.y, width: n.w, height: n.h }, n.g);
+    svgEl("text", { x: n.x + n.w / 2, y: n.y + n.h / 2 }, n.g).textContent = n.label;
+  }
+  const me = svgEl("g", { class: "cs-node cs-me" }, svg);
+  svgEl("rect", { x: ME.x, y: ME.y, width: ME.w, height: ME.h }, me);
+  svgEl("text", { x: ME.x + ME.w / 2, y: ME.y + ME.h / 2 }, me).textContent = "CISO · ICH";
+
+  const stepEl  = document.getElementById("csStep");
+  const titleEl = document.getElementById("csTitle");
+  const textEl  = document.getElementById("csText");
+  const cert    = document.getElementById("csCert");
+  const again   = document.getElementById("csAgain");
+  const btns = STEPS.map((st, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = st.b;
+    b.addEventListener("click", () => { stop(); show(i); });
+    document.getElementById("csSteps").appendChild(b);
+    return b;
+  });
+
+  function show(i) {
+    const st = STEPS[i];
+    btns.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    for (const k in NODES) {
+      const n = NODES[k], a = st.on[k];
+      n.line.classList.toggle("on", !!a);
+      n.line.classList.toggle("in", !!a && a[0] === "in");
+      n.labEl.classList.toggle("on", !!a);
+      n.labEl.textContent = a ? a[1] : "";
+      n.g.classList.toggle("on", !!a);
+    }
+    me.classList.toggle("solo", !Object.keys(st.on).length);
+    stepEl.textContent = (i + 1) + " / " + STEPS.length;
+    titleEl.textContent = st.t;
+    textEl.textContent = st.text;
+    cert.classList.toggle("on", !!st.cert);
+  }
+
+  let tour = 0;
+  function stop() { clearInterval(tour); tour = 0; again.disabled = false; }
+  function play() {
+    if (REDUCED) { show(STEPS.length - 1); return; }
+    stop(); again.disabled = true;
+    let i = 0; show(i);
+    tour = setInterval(() => {
+      i++;
+      if (i >= STEPS.length) { stop(); return; }
+      show(i);
+    }, 3200);
+  }
+  again.addEventListener("click", play);
+  show(STEPS.length - 1);
+  onVisible(el, play);
+})();
+
+/* ============================================================
+   02 · Risikoanalyse — Explosionszeichnung einer Verpackungsmaschine.
+   Isometrisch: x = Maschinenlänge, y = Tiefe (Bedienseite +y), z = Höhe.
+   Je Bauteil: Bedrohung, Maßnahme, berührte Systemanforderungen (SR)
+   aus IEC 62443-3-3, Risiko vorher (1–4), Risiko nach Maßnahme.
+   ============================================================ */
+(function () {
+  const el = document.getElementById("risk");
+  if (!el) return;
+  const SR = {
+    "1.1":  "Identifikation und Authentisierung von Personen",
+    "1.2":  "Identifikation und Authentisierung von Geräten und Software",
+    "1.5":  "Verwaltung von Authentisierungsmerkmalen",
+    "1.7":  "Stärke der Passwort-Authentisierung",
+    "1.13": "Zugriff über nicht vertrauenswürdige Netze",
+    "2.1":  "Durchsetzung der Autorisierung",
+    "2.3":  "Nutzungskontrolle für tragbare und mobile Geräte",
+    "2.8":  "Auditierbare Ereignisse",
+    "3.1":  "Integrität der Kommunikation",
+    "3.2":  "Schutz vor Schadcode",
+    "3.4":  "Integrität von Software und Informationen",
+    "4.1":  "Vertraulichkeit von Informationen",
+    "5.1":  "Netzsegmentierung",
+    "5.2":  "Schutz der Zonengrenze",
+    "7.1":  "Schutz vor Denial of Service",
+    "7.2":  "Ressourcenmanagement",
+    "7.6":  "Netzwerk- und Sicherheitseinstellungen",
+    "7.7":  "Minimale Funktionalität",
+    "TR 62443-2-3": "Patchmanagement ist in 62443-3-3 keine eigene Anforderung. Es steht im Technical Report 62443-2-3.",
+  };
+  const DATA = {
+    fw:   { n: "Industrie-Firewall", t: [
+      ["Fehlkonfiguration im Regelwerk", "Regeln regelmäßig prüfen, Konfiguration sichern", ["5.2", "7.6"], 3, 1],
+      ["Bekannte Lücke in der Firmware", "Firmware aktuell halten, Herstellerhinweise verfolgen", ["TR 62443-2-3"], 3, 1],
+      ["Unbefugter Fernzugriff", "Zweiter Faktor, Zugang nur auf Anforderung öffnen", ["1.1", "1.13"], 4, 1],
+    ]},
+    sw:   { n: "Switch", t: [
+      ["Fremdgerät an freiem Port", "Ungenutzte Ports abschalten, Port Security", ["1.2", "7.7"], 3, 1],
+      ["ARP-Spoofing", "Dynamic ARP Inspection, feste Zuordnungen", ["3.1", "4.1"], 3, 2],
+      ["Broadcast-Sturm", "Storm Control, Schleifenerkennung", ["7.1", "7.2"], 2, 1],
+    ]},
+    plc:  { n: "Steuerung", t: [
+      ["Programmlogik verändert", "Rollen und Rechte, Änderungen protokollieren", ["2.1", "2.8", "3.4"], 4, 2],
+      ["Unautorisiertes Firmware-Update", "Nur signierte Firmware, Update-Recht beschränken", ["2.1", "3.4"], 3, 1],
+      ["Klartext-Protokoll mitgelesen", "Zone abschotten, wo Verschlüsselung nicht geht", ["4.1", "5.1"], 3, 2],
+    ]},
+    hmi:  { n: "Bedien-PC", t: [
+      ["Schwache Anmeldung, Sammelkonten", "Passwortregeln, eigene Konten pro Person", ["1.1", "1.7"], 4, 2],
+      ["Schadsoftware breitet sich aus", "Segmentierung, Schutz auch für Altsysteme", ["3.2", "5.1"], 3, 2],
+      ["Offene USB-Schnittstellen", "Schrank abschließen, Schnittstellen sperren", ["2.3", "7.7"], 3, 1],
+    ]},
+    rfid: { n: "RFID-Leser", t: [
+      ["Ausweis-Tag geklont", "Tags mit Authentisierung statt fester Kennung", ["1.1", "1.5"], 3, 1],
+      ["Signal aufgezeichnet, später abgespielt", "Challenge-Response-Verfahren", ["1.1", "3.1"], 3, 1],
+    ]},
+    prt:  { n: "Drucker", t: [
+      ["Konfiguration verändert", "Verwaltungszugang sperren, Standardpasswort ändern", ["1.5", "2.1"], 2, 1],
+      ["Gerät als Sprungbrett ins Netz", "Nur die nötigen Verbindungen zulassen", ["5.1", "7.7"], 2, 1],
+    ]},
+  };
+  const ORDER = ["fw", "sw", "plc", "hmi", "rfid", "prt"];
+
+  /* ---------- Zeichnung ---------- */
+  const svg = document.getElementById("xpSvg");
+  const CO = Math.cos(Math.PI / 6);
+  const P = (x, y, z) => [(x - y) * CO, (x + y) / 2 - z];
+  const xy = q => q[0].toFixed(1) + "," + q[1].toFixed(1);
+  const poly = (g, cls, a) => svgEl("polygon", { class: cls, points: a.map(q => xy(P(q[0], q[1], q[2]))).join(" ") }, g);
+  const line = (g, a, b) => svgEl("path", { class: "dt", d: "M" + xy(P(...a)) + "L" + xy(P(...b)) }, g);
+  function box(g, x, y, z, w, d, h) {
+    const X = x + w, Y = y + d, Z = z + h;
+    poly(g, "fr", [[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]]);
+    poly(g, "fl", [[x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]]);
+    poly(g, "ft", [[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]]);
+  }
+  /* Rechteck auf der Vorderseite (y fest) oder der rechten Seite (x fest) */
+  const onY = (g, cls, y, x0, x1, z0, z1) => poly(g, cls, [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]]);
+  const onX = (g, cls, x, y0, y1, z0, z1) => poly(g, cls, [[x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]]);
+  /* Kreis in der Ebene y = const (Rollen liegen quer zur Maschine) */
+  const ring = (cx, cz, y, r) => Array.from({ length: 36 }, (_, i) => {
+    const a = i / 36 * 2 * Math.PI;
+    return P(cx + r * Math.cos(a), y, cz + r * Math.sin(a));
+  });
+  const arc = (cx, y, cz, r) => "M" + Array.from({ length: 9 }, (_, i) => {
+    const a = (-55 + i * 13.75) * Math.PI / 180;
+    return xy(P(cx + r * Math.cos(a), y, cz + r * Math.sin(a)));
+  }).join("L");
+  function hull(p) {
+    p = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const half = q => {
+      const h = [];
+      for (const v of q) { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], v) <= 0) h.pop(); h.push(v); }
+      h.pop();
+      return h;
+    };
+    return half(p).concat(half(p.reverse()));
+  }
+  function cyl(g, cx, cz, y0, y1, r) {
+    svgEl("polygon", { class: "ft", points: hull(ring(cx, cz, y0, r).concat(ring(cx, cz, y1, r))).map(xy).join(" ") }, g);
+    svgEl("polygon", { class: "fl", points: ring(cx, cz, y1, r).map(xy).join(" ") }, g);
+  }
+  function belt(g, x0, len, goods) {
+    [x0 + 8, x0 + len - 13].forEach(x => [36, 59].forEach(y => box(g, x, y, 0, 5, 5, 92)));
+    box(g, x0, 34, 92, len, 32, 10);
+    for (let x = x0 + 6; x < x0 + len - 3; x += 8) line(g, [x, 35, 102], [x, 65, 102]);
+    goods(g);
+  }
+
+  /* Teile in Zeichenreihenfolge (hinten nach vorn).
+     v = Explosionsvektor, h = Vektor des Trägers (Schrank, Band, Panel),
+     a = Ansatz der Positionsnummer, b = Versatz des Kreises, tr = Spuren, d = Startverzug */
+  const CAB = [0, -45, 0];
+  const PARTS = [
+    { k: "cab", n: 11, v: CAB, a: [234, -40, 112], b: [36, 2], tr: [[201, -10, 0]], d: .16, draw(g) {
+      box(g, 171, -61, 0, 60, 48, 8);
+      box(g, 168, -64, 8, 66, 54, 142);
+      onX(g, "dt", 234, -60, -14, 14, 146);
+      onX(g, "dk", 234, -21, -18.5, 74, 92);
+      for (let z = 22; z <= 34; z += 4) line(g, [234, -54, z], [234, -26, z]);
+    }},
+    { k: "plc", n: 3, sec: 1, h: CAB, v: [0, -45, 135], a: [217, -33, 54], b: [38, 6], tr: [[201, -33, 40]], d: .3, draw(g) {
+      box(g, 180, -42, 40, 16, 18, 28);
+      onY(g, "dk", -24, 183, 193, 58, 64);
+      for (let i = 0; i < 3; i++) onY(g, "dk", -24, 183.5 + i * 3.5, 185.5 + i * 3.5, 51, 53);
+      [197, 204, 211].forEach(x => {
+        box(g, x, -42, 40, 6, 18, 28);
+        onY(g, "dt", -24, x + 1.2, x + 4.8, 43, 58);
+        onY(g, "dk", -24, x + 2, x + 4, 61, 63);
+      });
+    }},
+    { k: "sw", n: 2, sec: 1, h: CAB, v: [0, -45, 158], a: [222, -31, 86], b: [34, 4], tr: [[201, -31, 82]], d: .36, draw(g) {
+      box(g, 182, -38, 82, 40, 14, 9);
+      for (let i = 0; i < 7; i++) onY(g, "dk", -24, 185 + i * 5, 188.6 + i * 5, 84, 88.5);
+    }},
+    { k: "fw", n: 1, sec: 1, h: CAB, v: [0, -45, 180], a: [216, -32, 110], b: [38, 0], tr: [[201, -32, 100]], d: .42, draw(g) {
+      box(g, 186, -40, 100, 30, 16, 20);
+      for (let i = 0; i < 4; i++) onY(g, "dk", -24, 189 + i * 5, 192.6 + i * 5, 103, 107.5);
+      onY(g, "dk", -24, 189, 201, 112, 116);
+    }},
+    { k: "in", n: 9, v: [-50, 0, 0], a: [-92, 66, 97], b: [-12, 30], tr: [[0, 50, 102]], d: .08, draw(g) {
+      belt(g, -92, 92, g => [-80, -56, -32].forEach(x => box(g, x, 43, 102, 12, 14, 9)));
+    }},
+    { k: "frame", n: 8, v: [0, 0, 0], a: [6, 94, 70], b: [-32, 12], d: 0, draw(g) {
+      [6, 224].forEach(x => box(g, x, 8, 0, 10, 10, 30));
+      [6, 224].forEach(x => box(g, x, 82, 0, 10, 10, 30));
+      box(g, 0, 0, 30, 240, 100, 10);
+      box(g, 6, 6, 40, 228, 88, 62);
+      [82, 158].forEach(x => line(g, [x, 94, 44], [x, 94, 98]));
+      [44, 120, 196].forEach(x => onY(g, "dk", 94, x, x + 10, 86, 88));
+      box(g, 2, 2, 102, 236, 96, 4);
+      [40, 78].forEach(x => box(g, x, 43, 106, 14, 14, 7));
+      box(g, 120, 28, 106, 30, 44, 26);   /* Siegelstation */
+      [176, 206].forEach(x => box(g, x, 43, 106, 14, 14, 7));
+    }},
+    { k: "hood", n: 7, gl: 1, v: [0, 0, 72], a: [12, 88, 140], b: [-32, -4], tr: [[12, 88, 106], [228, 88, 106], [228, 12, 106]], d: 0, draw(g) {
+      /* hintere Kanten scheinen durch das Glas */
+      line(g, [12, 12, 106], [12, 12, 158]); line(g, [12, 12, 106], [228, 12, 106]); line(g, [12, 12, 106], [12, 88, 106]);
+      box(g, 12, 12, 106, 216, 76, 52);
+      [86, 160].forEach(x => line(g, [x, 88, 106], [x, 88, 158]));
+      line(g, [30, 88, 150], [58, 88, 116]); line(g, [42, 88, 153], [72, 88, 118]);
+      onY(g, "dk", 88, 112, 132, 130, 132.5);
+    }},
+    { k: "out", n: 10, v: [50, 0, 0], a: [334, 66, 97], b: [28, 24], tr: [[240, 50, 102]], d: .08, draw(g) {
+      belt(g, 240, 94, g => [252, 286, 318].forEach(x => {
+        box(g, x, 42, 102, 16, 16, 7);
+        line(g, [x + 3, 42, 109], [x + 3, 58, 109]); line(g, [x + 13, 42, 109], [x + 13, 58, 109]);
+      }));
+    }},
+    { k: "prt", n: 6, sec: 1, h: [50, 0, 0], v: [50, 26, 44], a: [306, 78, 112], b: [32, 10], tr: [[291, 68, 96]], d: .22, draw(g) {
+      box(g, 284, 52, 114, 12, 16, 6);
+      box(g, 276, 68, 96, 30, 20, 30);
+      onY(g, "dk", 88, 280, 292, 114, 121);
+      cyl(g, 291, 133, 70, 86, 7);
+    }},
+    { k: "hmi", n: 4, sec: 1, v: [0, 46, 0], a: [146, 134, 130], b: [-34, 4], tr: [[175, 94, 95]], d: .2, draw(g) {
+      box(g, 172, 94, 92, 6, 30, 6);
+      box(g, 172, 120, 98, 6, 6, 12);
+      box(g, 146, 126, 106, 56, 8, 42);
+      onY(g, "dk", 134, 150, 198, 110, 144);
+      [0, 1, 2].forEach(i => onY(g, "ui", 134, 154, 182 - i * 6, 136 - i * 7, 139 - i * 7));
+    }},
+    { k: "rfid", n: 5, sec: 1, h: [0, 46, 0], v: [24, 84, 0], a: [220, 130, 122], b: [26, 18], tr: [[213, 134, 122]], d: .26, draw(g) {
+      box(g, 206, 127, 114, 14, 7, 18);
+      [3, 5.5, 8].forEach(r => svgEl("path", { class: "dt", d: arc(209, 134, 123, r) }, g));
+    }},
+  ];
+
+  const root = svgEl("g", {}, svg);
+  const gTr = svgEl("g", {}, root), gParts = svgEl("g", {}, root), gBl = svgEl("g", {}, root);
+  const cdl = svgEl("path", { class: "cdl" }, svg);
+  PARTS.forEach(pt => {
+    pt.h = pt.h || [0, 0, 0];
+    pt.g = svgEl("g", { class: (pt.sec ? "sec" : "") + (pt.gl ? " gl" : "") }, gParts);
+    pt.draw(pt.g);
+    pt.trs = (pt.tr || []).map(s => [svgEl("path", { class: "tr" }, gTr), s]);
+    pt.bl = svgEl("g", { class: "bl" + (pt.sec ? " sec" : "") }, gBl);
+    if (pt.sec) { pt.g.dataset.k = pt.k; pt.bl.dataset.k = pt.k; pt.bl.style.cursor = "pointer"; }
+    const A = P(...pt.a), B = [A[0] + pt.b[0], A[1] + pt.b[1]];
+    svgEl("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1] }, pt.bl);
+    svgEl("circle", { class: "dot", cx: A[0], cy: A[1], r: 1.4 }, pt.bl);
+    svgEl("circle", { cx: B[0], cy: B[1], r: 8.5 }, pt.bl);
+    svgEl("text", { x: B[0], y: B[1] }, pt.bl).textContent = pt.n;
+  });
+
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ease = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+  const add = (a, v, p) => [a[0] + v[0] * p, a[1] + v[1] * p, a[2] + v[2] * p];
+  const FW = PARTS.find(pt => pt.k === "fw"), FW_TOP = [201, -32, 120];
+  const STEP = 1500, DUR = 950, END = .42 * STEP + DUR;
+  let cdx = 0, vbTop = 0;
+
+  /* ms seit Beginn des Zerlegens; < 0 montiert, Infinity zerlegt */
+  function pose(ms) {
+    PARTS.forEach(pt => {
+      const p = ease(clamp((ms - pt.d * STEP) / DUR));
+      const o = P(pt.v[0] * p, pt.v[1] * p, pt.v[2] * p);
+      const tf = `translate(${o[0].toFixed(2)} ${o[1].toFixed(2)})`;
+      pt.g.setAttribute("transform", tf);
+      pt.bl.setAttribute("transform", tf);
+      pt.bl.style.opacity = clamp((p - .82) / .18);
+      if (pt.h === CAB) pt.g.style.opacity = clamp((p - .1) / .35);   /* kommt aus dem Schrank */
+      pt.trs.forEach(([path, s]) => {
+        path.setAttribute("d", "M" + xy(P(...add(s, pt.h, p))) + "L" + xy(P(...add(s, pt.v, p))));
+        path.style.opacity = p > .02 ? 1 : 0;
+      });
+      pt.p = p;
+    });
+    const f = P(...add(FW_TOP, FW.v, FW.p));
+    cdl.setAttribute("d", `M${cdx.toFixed(1)},${vbTop.toFixed(1)}L${xy(f)}`);
+    cdl.style.opacity = FW.g.style.opacity;
+  }
+
+  /* Bildausschnitt aus dem zerlegten Zustand */
+  pose(Infinity);
+  const bb = root.getBBox();
+  const vb = [bb.x - 12, bb.y - 26, bb.width + 24, bb.height + 38];
+  svg.setAttribute("viewBox", vb.map(n => n.toFixed(1)).join(" "));
+  vbTop = vb[1];
+  cdx = P(...add(FW_TOP, FW.v, 1))[0];
+  document.getElementById("xpMap").style.setProperty("--fwx", ((cdx - vb[0]) / vb[2] * 100).toFixed(2) + "%");
+  pose(REDUCED ? Infinity : -1);
+
+  let raf = 0;
+  function explode(done) {
+    cancelAnimationFrame(raf);
+    pose(-1);
+    const t0 = performance.now() + 500;   /* kurz montiert zeigen */
+    const step = now => {
+      pose(now - t0);
+      if (now - t0 < END) raf = requestAnimationFrame(step);
+      else if (done) done();
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  /* ---------- Auswahl und Bedrohungsliste ---------- */
+  const nodes = [...el.querySelectorAll(".rk-node")];
+  const list  = document.getElementById("rkList");
+  const sel   = document.getElementById("rkSel");
+  const frs   = [...document.querySelectorAll("#rkFr span")];
+  let timers = [], tour = null, picked = false;
+
+  function show(k) {
+    timers.forEach(clearTimeout); timers = [];
+    const d = DATA[k];
+    nodes.forEach(n => {
+      const on = n.dataset.k === k;
+      n.classList.toggle("on", on);
+      n.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    PARTS.forEach(pt => {
+      pt.g.classList.toggle("on", pt.k === k);
+      pt.bl.classList.toggle("on", pt.k === k);
+    });
+    sel.textContent = d.n.toUpperCase();
+    const touched = new Set(d.t.flatMap(t => t[2].filter(s => /^\d/.test(s)).map(s => +s.split(".")[0])));
+    frs.forEach((s, i) => s.classList.toggle("on", touched.has(i + 1)));
+    list.textContent = "";
+    d.t.forEach(([name, measure, srs, pre, post], i) => {
+      const row = document.createElement("div");
+      row.className = "rk-row";
+      const tn = document.createElement("span"); tn.className = "tn"; tn.textContent = name;
+      const em = document.createElement("em");
+      srs.forEach((s, j) => {
+        if (j) em.append(" · ");
+        const sp = document.createElement("span");
+        sp.textContent = /^\d/.test(s) && j === 0 ? "SR " + s : s;
+        sp.title = /^\d/.test(s) ? `SR ${s}: ${SR[s]}` : SR[s];
+        em.appendChild(sp);
+      });
+      tn.appendChild(em);
+      const mt = document.createElement("span"); mt.className = "mt";
+      mt.setAttribute("aria-label", `Risiko ${pre} von 4, nach Maßnahme ${post} von 4`);
+      const ms = document.createElement("span"); ms.className = "ms"; ms.textContent = "→ " + measure;
+      const segs = [];
+      for (let j = 0; j < 4; j++) { const s = document.createElement("i"); if (j < pre) s.className = "pre"; mt.appendChild(s); segs.push(s); }
+      row.append(tn, mt, ms);
+      list.appendChild(row);
+      const settle = () => {
+        row.classList.add("done");
+        segs.forEach((s, j) => { s.className = j < post ? "post" : ""; });
+      };
+      if (REDUCED) settle(); else timers.push(setTimeout(settle, 520 + i * 300));
+    });
+  }
+
+  function pick(k) {
+    picked = true;
+    if (tour) { clearInterval(tour); tour = null; }   /* wer klickt, übernimmt */
+    show(k);
+  }
+  nodes.forEach(n => n.addEventListener("click", () => pick(n.dataset.k)));
+  svg.addEventListener("click", e => {
+    const t = e.target.closest("[data-k]");
+    if (t) pick(t.dataset.k);
+  });
+  show("fw");
+
+  const again = document.getElementById("xpAgain");
+  if (REDUCED) again.hidden = true;
+  else again.addEventListener("click", () => explode());
+
+  /* Erst zerlegen, dann einmal durch alle Bauteile */
+  onVisible(svg, () => explode(() => {
+    if (picked) return;
+    let i = 0;
+    show(ORDER[i]);
+    tour = setInterval(() => {
+      i++;
+      if (i >= ORDER.length) { clearInterval(tour); tour = null; show("fw"); return; }
+      show(ORDER[i]);
+    }, 2800);
+  }));
+})();
+
+/* ============================================================
+   03 · Patchen in der Halle — Schema mit 20 Rechnern an drei Linien.
+   Vier Schritte: Bestand (Liste, Netzscan, Rundgang), Einordnen,
+   Verteilen, Stillstand. Jedes Bild wird aus (Schritt, Fortschritt 0…1)
+   neu berechnet, ein Klick auf einen Schritt spielt nur diesen ab.
+   ============================================================ */
+(function () {
+  const el = document.getElementById("pw");
+  if (!el) return;
+  const svg = document.getElementById("pwSvg");
+  const XS = [22, 36, 50, 64, 78, 92, 106], YS = [15, 27, 39], DW = 6, DH = 4.6;
+  const SRV = [104, 6.2];
+  /* Linie, Platz, Typ, Herkunft (l Liste, s Netzscan, w Rundgang, g veralteter Listeneintrag),
+     Gruppe (p patchbar, h nur über Hersteller, a ohne Support) */
+  const DEV = [
+    [0, 0, "B", "l", "p"], [0, 1, "B", "l", "p"], [0, 2, "D", "s", "p"], [0, 3, "B", "l", "p"],
+    [0, 4, "B", "g", ""],  [0, 5, "E", "s", "p"], [0, 6, "B", "l", "p"],
+    [1, 0, "B", "l", "p"], [1, 1, "E", "s", "p"], [1, 2, "B", "l", "h"], [1, 3, "D", "s", "h"],
+    [1, 4, "B", "l", "h"], [1, 5, "B", "l", "p"], [1, 6, "B", "s", "p"],
+    [2, 0, "B", "l", "p"], [2, 1, "D", "l", "p"], [2, 2, "B", "s", "p"], [2, 3, "E", "l", "p"],
+    [2, 4, "B", "l", "p"], [2, 5, "B", "l", "a"], [2, 6, "B", "w", "a"],
+  ].map(([r, s, t, src, c]) => ({ r, x: XS[s], y: YS[r], t, src, c }));
+  const STEPS = [
+    { b: "Bestand", s: "Liste + Scan", t: "WAS LÄUFT IN DER HALLE?", dur: 6500,
+      text: "Welche Rechner an den Anlagen hängen, steht in keinem Handbuch. Die Asset-Liste des Werks kennt einen Teil, und nicht jeder Eintrag stimmt noch. Ein Netzscan über die Subnetze findet, was am Netz hängt, und wird mit der Liste abgeglichen, ohne Dubletten. Was der Scan nicht erreicht, findet nur der Gang durch die Halle.",
+      tally: [["l", "13", "aus der Liste"], ["s", "6", "neu im Scan"], ["s", "1", "vor Ort gefunden"], ["g", "1", "Eintrag veraltet"]] },
+    { b: "Einordnen", s: "3 Gruppen", t: "NICHT JEDER RECHNER IST GLEICH", dur: 1900,
+      text: "Die meisten laufen auf einem Windows mit Support und können Updates zentral bekommen. Manche gehören zu einer Anlage, die nur ihr Hersteller verwalten darf. Und einzelne brauchen noch Systeme wie Windows XP, für die es offiziell keine Updates mehr gibt.",
+      tally: [["p", "15", "patchbar"], ["h", "3", "nur über Hersteller"], ["a", "2", "ohne Support"]] },
+    { b: "Verteilen", s: "Linie läuft", t: "DAS UPDATE IST DA, DIE LINIE LÄUFT", dur: 4400,
+      text: "Microsoft bringt Sicherheitsupdates am zweiten Dienstag im Monat. Ein Büro-PC installiert sie meist über Nacht und startet dabei neu. An der Linie läuft oft auch nachts eine Schicht, und ein Neustart mitten in der Produktion kann sie anhalten. Deshalb wird das Update zuerst nur verteilt: Es liegt auf dem Rechner bereit, installiert wird noch nichts.",
+      tally: [["b", "15", "Update liegt bereit"], ["l", "0", "Neustarts in der Schicht"]] },
+    { b: "Stillstand", s: "Linie steht", t: "INSTALLIERT WIRD, WENN DIE LINIE STEHT", dur: 4400,
+      text: "Installation und Neustart kommen in den geplanten Stillstand, abgestimmt mit Produktion und Instandhaltung. Die Anlage des Herstellers bekommt Updates erst mit seiner Freigabe. Für die Altsysteme gibt es nichts zu installieren. Sie kommen in ein eigenes Netzsegment, das nur die Verbindungen durchlässt, die die Anlage braucht.",
+      tally: [["d", "15", "aktuell"], ["h", "3", "warten auf Freigabe"], ["a", "2", "abgeschottet"]] },
+  ];
+  const DAYS = ["MO", "DI", "MI", "DO", "FR", "SA", "SO"];
+  const SHIFTS = ["FRÜHSCHICHT", "SPÄTSCHICHT", "NACHTSCHICHT"];
+  const STOP = 16;                       /* ab Samstag Spätschicht steht die Linie */
+  const HOLD = 4200;
+
+  /* ---------- Halle ---------- */
+  svgEl("text", { class: "pw-lab", x: 1.4, y: 5.4 }, svg).textContent = "WERKHALLE";
+  const srv = svgEl("g", { class: "pw-srv" }, svg);
+  svgEl("line", { x1: SRV[0], y1: SRV[1], x2: SRV[0], y2: 8 }, srv);
+  svgEl("rect", { x: 90, y: 1, width: 28, height: 5.2 }, srv);
+  svgEl("text", { x: SRV[0], y: 3.6 }, srv).textContent = "PATCH-SERVER";
+  svgEl("rect", { class: "pw-hall", x: 1, y: 8, width: 118, height: 40 }, svg);
+  YS.forEach((y, i) => {
+    svgEl("rect", { class: "pw-band", x: 17, y: y + 3.4, width: 96, height: 1.2 }, svg);
+    svgEl("text", { class: "pw-lab", x: 3, y: y + .8 }, svg).textContent = "LINIE " + (i + 1);
+  });
+
+  /* Netzscan und Rundgang liegen unter den Geräten */
+  const sweep = svgEl("line", { class: "pw-sweep", y1: 8, y2: 48 }, svg);
+  const sweepLab = svgEl("text", { class: "pw-sm acc", y: 46.8, "text-anchor": "end" }, svg);
+  sweepLab.textContent = "NETZSCAN";
+  /* Rundgang: oberer Gang, rechts am Ende der Bänder runter, unterer Gang zurück */
+  const WALK = [[2, 10.6], [116, 10.6], [116, 34.1], [17, 34.1]];
+  const SEG = WALK.slice(1).map((p, i) => Math.hypot(p[0] - WALK[i][0], p[1] - WALK[i][1]));
+  const CUM = SEG.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
+  const WLEN = CUM[CUM.length - 1];
+  const walk = svgEl("path", { class: "pw-walk" }, svg);
+
+  /* Gruppenrahmen */
+  function grp(cls, s0, s1, r) {
+    const x = XS[s0] - DW / 2 - 1.2, y = YS[r] - DH / 2 - 1.2;
+    const g = svgEl("g", { class: "pw-grp " + cls }, svg);
+    svgEl("rect", { x, y, width: XS[s1] - XS[s0] + DW + 2.4, height: DH + 2.4 }, g);
+    return { g, tx: svgEl("text", { x, y: y - .6 }, g) };
+  }
+  const gMan = grp("man", 2, 4, 1), gAlt = grp("alt", 5, 6, 2);
+
+  /* Geräte */
+  DEV.forEach(d => {
+    d.g = svgEl("g", { class: "pw-dv" }, svg);
+    svgEl("rect", { class: "bx", x: d.x - DW / 2, y: d.y - DH / 2, width: DW, height: DH }, d.g);
+    d.bar = svgEl("rect", { class: "bar", x: d.x - DW / 2 + .7, y: d.y + DH / 2 - 1.1, width: 0, height: .5 }, d.g);
+    d.tx = svgEl("text", { x: d.x, y: d.y - .3 }, d.g);
+    /* Strecke des Rundgangs bis zum Gerät, falls er im Gang oberhalb vorbeikommt */
+    const k = WALK.findIndex((p, i) => i < SEG.length && p[1] === WALK[i + 1][1] && Math.abs(p[1] - (d.y - 4.6)) < 1);
+    d.probe = k < 0 ? Infinity : CUM[k] + Math.abs(d.x - WALK[k][0]);
+  });
+  /* Updates kommen zuerst bei den Rechnern nahe am Server an */
+  DEV.filter(d => d.c === "p")
+     .sort((a, b) => Math.hypot(a.x - SRV[0], a.y - SRV[1]) - Math.hypot(b.x - SRV[0], b.y - SRV[1]))
+     .forEach((d, i) => { d.ord = i; });
+  DEV.filter(d => d.src !== "g").forEach((d, i) => { d.k = i; });
+
+  const walker = svgEl("circle", { class: "pw-walker", r: .8 }, svg);
+  const walkLab = svgEl("text", { class: "pw-sm" }, svg);
+  walkLab.textContent = "RUNDGANG";
+
+  /* ---------- Woche ---------- */
+  const week = svgEl("g", { class: "pw-week" }, svg);
+  const X0 = 17, CW = 96 / 21, WY = 54;
+  const cx = c => X0 + c * CW;
+  for (let c = 0; c < 21; c++) {
+    svgEl("rect", { class: "pw-cell" + (c >= STOP ? " off" : ""), x: cx(c) + .15, y: WY, width: CW - .3, height: 3.4 }, week);
+  }
+  DAYS.forEach((d, i) => {
+    svgEl("text", { class: "pw-sm", x: cx(i * 3 + 1.5), y: 61.4, "text-anchor": "middle" }, week).textContent = d;
+  });
+  svgEl("text", { class: "pw-lab", x: 3, y: 56.6 }, week).textContent = "WOCHE";
+  svgEl("line", { class: "pw-tick", x1: cx(3), y1: 51.4, x2: cx(3), y2: 54 }, week);
+  svgEl("text", { class: "pw-sm acc", x: cx(3) + .8, y: 52.6 }, week).textContent = "PATCHDAY";
+  svgEl("text", { class: "pw-sm acc", x: cx((STOP + 21) / 2), y: 52.6, "text-anchor": "middle" }, week).textContent = "STILLSTAND";
+  const cur = svgEl("line", { class: "pw-cur", y1: 53.2, y2: 58.4 }, week);
+
+  /* ---------- Zeichnen ---------- */
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ease = v => v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const statEl = document.getElementById("pwStat");
+
+  function setDev(d, cls, txt, op, bar) {
+    if (d.cls !== cls) { d.g.setAttribute("class", "pw-dv " + cls); d.cls = cls; }
+    if (d.txt !== txt) { d.tx.textContent = txt; d.txt = txt; }
+    d.g.style.opacity = op;
+    d.bar.setAttribute("width", (bar * (DW - 1.4)).toFixed(2));
+  }
+  function along(dist) {
+    const pts = [WALK[0]];
+    for (let k = 0; k < SEG.length; k++) {
+      if (dist >= CUM[k + 1]) { pts.push(WALK[k + 1]); continue; }
+      const f = (dist - CUM[k]) / SEG[k], a = WALK[k], b = WALK[k + 1];
+      pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+      break;
+    }
+    return pts;
+  }
+  function weekAt(c) {
+    const i = Math.min(20, Math.floor(c));
+    cur.setAttribute("x1", cx(c).toFixed(2)); cur.setAttribute("x2", cx(c).toFixed(2));
+    statEl.textContent = DAYS[Math.floor(i / 3)] + " · " + (i >= STOP ? "STILLSTAND" : SHIFTS[i % 3]);
+  }
+
+  function frame(s, t) {
+    /* Teile, die nur in einzelnen Schritten zu sehen sind */
+    sweep.style.opacity = 0; sweepLab.style.opacity = 0;
+    walker.style.opacity = 0; walkLab.style.opacity = 0;
+    if (s !== 0) walk.setAttribute("d", "");
+    week.classList.toggle("on", s >= 2);
+    cur.style.opacity = s >= 2 ? 1 : 0;
+    gMan.g.style.opacity = s === 0 ? 0 : s === 1 ? clamp((t - .55) / .3) : 1;
+    gAlt.g.style.opacity = gMan.g.style.opacity;
+    gMan.tx.textContent = s >= 2 ? "WARTET AUF FREIGABE" : "ANLAGE DES HERSTELLERS";
+    const seg = s === 3 && t > .55;
+    gAlt.tx.textContent = seg ? "EIGENES SEGMENT" : "OHNE SUPPORT";
+    gAlt.g.classList.toggle("seg", seg);
+
+    if (s === 0) {
+      const tIn = clamp(t / .1);
+      const scanning = t > .12 && t < .48;
+      const sx = lerp(1, 119, clamp((t - .12) / .36));
+      const wd = clamp((t - .54) / .42) * WLEN;
+      srv.classList.toggle("on", scanning);
+      if (scanning) {
+        sweep.setAttribute("x1", sx.toFixed(2)); sweep.setAttribute("x2", sx.toFixed(2));
+        sweepLab.setAttribute("x", (sx - 1).toFixed(2));
+        sweep.style.opacity = 1; sweepLab.style.opacity = 1;
+      }
+      const pts = along(wd);
+      walk.setAttribute("d", wd > 0 ? "M" + pts.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L") : "");
+      if (wd > 0 && t < 1) {
+        const [px, py] = pts[pts.length - 1];
+        walker.setAttribute("cx", px.toFixed(2)); walker.setAttribute("cy", py.toFixed(2));
+        /* Beschriftung läuft hinter dem Punkt her, im senkrechten Stück ausgeblendet */
+        const k = pts.length - 2, dir = Math.sign(WALK[k + 1][0] - WALK[k][0]);
+        walkLab.setAttribute("x", (px - dir * 1.6).toFixed(2));
+        walkLab.setAttribute("y", (py - .7).toFixed(2));
+        walkLab.setAttribute("text-anchor", dir > 0 ? "end" : "start");
+        walker.style.opacity = 1; walkLab.style.opacity = dir ? 1 : 0;
+      }
+      let n = 0;
+      DEV.forEach(d => {
+        const passed = t >= .48 || sx >= d.x, hit = scanning && sx >= d.x && sx < d.x + 14;
+        let cls = "", txt = d.t, op = 0;
+        if (d.src === "l") { op = tIn; cls = hit ? "hit" : ""; }
+        else if (d.src === "s") { op = t >= .48 ? 1 : clamp((sx - d.x) / 4); cls = "new"; }
+        else if (d.src === "w") { op = clamp((wd - d.probe) / 6); cls = "new"; }
+        else {
+          op = tIn;
+          if (passed && !hit) { cls = "ghost"; txt = "?"; }
+          if (wd > d.probe) { op = clamp(1 - (wd - d.probe) / 10); txt = "×"; }
+        }
+        if (op > .5) n++;
+        setDev(d, cls, txt, op, 0);
+      });
+      statEl.textContent = n + " GERÄTE";
+      return;
+    }
+
+    srv.classList.toggle("on", s === 2 && t < 1);
+    if (s === 1) statEl.textContent = "20 GERÄTE";
+    if (s === 2) weekAt(lerp(3, STOP - .1, ease(t)));
+    if (s === 3) weekAt(lerp(STOP, 20.9, ease(t)));
+    DEV.forEach(d => {
+      if (d.src === "g") { setDev(d, "ghost", "×", 0, 0); return; }
+      if (s === 1) {
+        const p = clamp((t - d.k * .03) / .2);
+        setDev(d, p >= .5 ? "c" + d.c : d.src === "l" ? "" : "new", d.t, 1, 0);
+        return;
+      }
+      if (d.c !== "p") { setDev(d, "c" + d.c, d.t, 1, 0); return; }
+      if (s === 2) { setDev(d, "cp", d.t, 1, clamp((t - .08 - d.ord * .035) / .3)); return; }
+      const r = clamp((t - .12 - d.ord * .03) / .22);
+      if (r >= 1) setDev(d, "cp done", d.t, 1, 0);
+      else setDev(d, "cp", d.t, r > 0 && Math.floor(r * 5) % 2 ? .25 : 1, 1);
+    });
+  }
+
+  /* ---------- Bedienung ---------- */
+  const titleEl = document.getElementById("pwTitle");
+  const textEl  = document.getElementById("pwText");
+  const tally   = document.getElementById("pwTally");
+  const again   = document.getElementById("pwAgain");
+  const btns = STEPS.map((st, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = st.b;
+    const sm = document.createElement("small"); sm.textContent = st.s; b.appendChild(sm);
+    b.addEventListener("click", () => { chain = false; again.disabled = false; run(i); });
+    document.getElementById("pwSteps").appendChild(b);
+    return b;
+  });
+
+  function ui(i) {
+    const st = STEPS[i];
+    btns.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    titleEl.textContent = st.t;
+    textEl.textContent = st.text;
+    tally.textContent = "";
+    st.tally.forEach(([k, n, label]) => {
+      const sp = document.createElement("span");
+      const sw = document.createElement("i"); sw.className = k;
+      const b = document.createElement("b"); b.textContent = n;
+      sp.append(sw, b, label);
+      tally.appendChild(sp);
+    });
+  }
+
+  let raf = 0, hold = 0, chain = false;
+  function run(i) {
+    cancelAnimationFrame(raf); clearTimeout(hold);
+    ui(i);
+    if (REDUCED) { frame(i, 1); return; }
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / STEPS[i].dur);
+      frame(i, t);
+      if (t < 1) { raf = requestAnimationFrame(step); return; }
+      if (!chain) return;
+      if (i < STEPS.length - 1) hold = setTimeout(() => run(i + 1), HOLD);
+      else { chain = false; again.disabled = false; }
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function play() { chain = true; again.disabled = true; run(0); }
+  if (REDUCED) again.hidden = true;
+  else again.addEventListener("click", play);
+
+  /* Ausgangszustand: letzter Schritt fertig gezeichnet */
+  ui(STEPS.length - 1); frame(STEPS.length - 1, 1);
+  onVisible(el, play);
+})();
+
+/* ============================================================
+   04 · Health-Check — fünf Bereiche, je eine Beispielfrage;
+   die schwächsten Bereiche werden zum Maßnahmenplan
+   ============================================================ */
+(function () {
+  const el = document.getElementById("hc");
+  if (!el) return;
+  const AREAS = [
+    { k: "ASSETS", name: "ASSET-MANAGEMENT",
+      q: "Gibt es eine Übersicht über alle Geräte im Betrieb, auch über Ersatzhardware, die gerade nicht im Einsatz ist?",
+      plan: "Inventar aufbauen: jedes Gerät mit Standort, Version und Support-Ende, auch die im Regal" },
+    { k: "PHYSISCH", name: "PHYSISCHE SICHERHEIT & INFRASTRUKTUR",
+      q: "Stehen Geräte mit sensiblen Daten in einem Bereich, der nicht frei zugänglich ist?",
+      plan: "Server und Netzwerktechnik in abgeschlossene Räume, Zutritt regeln" },
+    { k: "DIGITAL", name: "DIGITALE SICHERHEIT",
+      q: "Gibt es feste Zeiträume fürs Patchen, auch für Rechner, die an Anlagen hängen?",
+      plan: "Patchfenster festlegen, Updates für Herstelleranlagen mit dem Hersteller klären" },
+    { k: "VORFÄLLE", name: "REAGIEREN AUF VORFÄLLE",
+      q: "Merken Sie einen Vorfall durch eine Überwachung oder erst, wenn sich Betroffene melden?",
+      plan: "Überwachung einführen, damit nicht erst ein Anruf den Vorfall meldet" },
+    { k: "RESTORE", name: "WIEDERHERSTELLUNG",
+      q: "Ist der Notfallplan getestet, und sitzt der Restore aus dem Backup?",
+      plan: "Restore einmal im Jahr üben und die Dauer festhalten" },
+  ];
+  const VAL = { ja: 1, teil: .55, nein: .2 };
+  const LABEL = { ja: "Ja", teil: "Teilweise", nein: "Nein" };
+  const R = 40, N = AREAS.length;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / N;
+  const at = (i, r) => [Math.cos(ang(i)) * r, Math.sin(ang(i)) * r];
+
+  /* Netz aufbauen */
+  const svg = document.getElementById("hcRadar");
+  [.25, .5, .75, 1].forEach(f => svgEl("polygon", {
+    class: "ring", points: AREAS.map((_, i) => at(i, R * f).join(",")).join(" ")
+  }, svg));
+  AREAS.forEach((a, i) => {
+    const [x, y] = at(i, R);
+    svgEl("line", { class: "ax", x1: 0, y1: 0, x2: x, y2: y }, svg);
+    const [lx, ly] = at(i, R + 8);
+    svgEl("text", {
+      x: lx, y: ly + 2, "text-anchor": Math.abs(lx) < 4 ? "middle" : (lx > 0 ? "start" : "end")
+    }, svg).textContent = a.k;
+  });
+  const shape = svgEl("polygon", { class: "shape", points: AREAS.map(() => "0,0").join(" ") }, svg);
+  const pts = AREAS.map(() => svgEl("circle", { class: "pt", r: 1.6, cx: 0, cy: 0 }, svg));
+
+  /* Fragezeilen */
+  const rowsEl = document.getElementById("hcRows");
+  const ans = AREAS.map(() => null);
+  const btns = AREAS.map((a, i) => {
+    const row = document.createElement("div");
+    row.className = "hc-row";
+    const ar = document.createElement("div"); ar.className = "ar"; ar.textContent = `${i + 1} · ${a.name}`;
+    const qt = document.createElement("div"); qt.className = "qt"; qt.textContent = a.q;
+    const grp = document.createElement("div"); grp.className = "hc-ans"; grp.setAttribute("role", "group");
+    grp.setAttribute("aria-label", "Antwort zu " + a.name.toLowerCase());
+    const bs = Object.keys(VAL).map(v => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = LABEL[v]; b.dataset.v = v;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => { stopAuto(); answer(i, v); });
+      grp.appendChild(b);
+      return b;
+    });
+    row.append(ar, qt, grp);
+    rowsEl.appendChild(row);
+    return bs;
+  });
+
+  let cur = AREAS.map(() => 0), raf = 0;
+  function draw(vals) {
+    const p = vals.map((v, i) => at(i, R * v));
+    shape.setAttribute("points", p.map(xy => xy.map(n => n.toFixed(2)).join(",")).join(" "));
+    pts.forEach((c, i) => { c.setAttribute("cx", p[i][0].toFixed(2)); c.setAttribute("cy", p[i][1].toFixed(2)); });
+  }
+  function tweenTo(target) {
+    cancelAnimationFrame(raf);
+    if (REDUCED) { cur = target.slice(); draw(cur); return; }
+    const from = cur.slice(), t0 = performance.now(), DUR = 420;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - t, 3);
+      cur = from.map((f, i) => f + (target[i] - f) * e);
+      draw(cur);
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  const planEl  = document.getElementById("hcPlan");
+  const scoreEl = document.getElementById("hcScore");
+  function render() {
+    const done = ans.filter(Boolean).length;
+    scoreEl.textContent = done < N ? `${done} / ${N}` : "REIFEGRAD " + Math.round(ans.reduce((s, v) => s + VAL[v], 0) / N * 100) + " %";
+    /* Schwächste zuerst; bei Gleichstand gilt die Reihenfolge im Katalog */
+    const open = ans.map((v, i) => ({ v, i })).filter(o => o.v && o.v !== "ja")
+                    .sort((a, b) => VAL[a.v] - VAL[b.v] || a.i - b.i).slice(0, 3);
+    planEl.textContent = "";
+    if (!done) {
+      const li = document.createElement("li"); li.className = "empty"; li.textContent = "Noch keine Antworten.";
+      planEl.appendChild(li); return;
+    }
+    if (!open.length) {
+      const li = document.createElement("li"); li.className = "empty"; li.textContent = "Nichts Dringendes offen.";
+      planEl.appendChild(li); return;
+    }
+    open.forEach((o, n) => {
+      const li = document.createElement("li");
+      const b = document.createElement("b"); b.textContent = "PRIO " + (n + 1);
+      const s = document.createElement("span"); s.textContent = AREAS[o.i].plan;
+      li.append(b, s);
+      planEl.appendChild(li);
+    });
+  }
+  function answer(i, v) {
+    ans[i] = v;
+    btns[i].forEach(b => {
+      const on = b.dataset.v === v;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    tweenTo(ans.map(a => a ? VAL[a] : 0));
+    render();
+  }
+
+  /* Beispielbetrieb füllt sich selbst aus, sobald sichtbar */
+  const DEMO = ["teil", "ja", "nein", "nein", "teil"];
+  let auto = 0;
+  function stopAuto() { clearInterval(auto); auto = 0; }
+  render();
+  if (REDUCED) DEMO.forEach((v, i) => answer(i, v));
+  onVisible(el, () => {
+    let i = 0;
+    auto = setInterval(() => {
+      if (i >= N) { stopAuto(); return; }
+      answer(i, DEMO[i]); i++;
+    }, 700);
+  });
+})();
+
+/* ============================================================
+   05 · Datenschutz — echter Ablauf ⟷ Gedankenspiel,
+   dazu die 72 Stunden aus Art. 33 DSGVO als drei Tage
+   ============================================================ */
+(function () {
+  const el = document.getElementById("dsv");
+  if (!el) return;
+  const btns  = [...el.querySelectorAll(".ph-switch button")];
+  const rows  = [...el.querySelectorAll(".phase")];
+  const days  = [...el.querySelectorAll(".dsv-clock i")];
+  const d3    = document.getElementById("dsvD3");
+  const state = document.getElementById("dsvState");
+  let mode = "real", shown = REDUCED;
+
+  function clock() {
+    if (!shown) return;
+    days[0].classList.add("full");
+    days[1].classList.add("full");
+    days[2].classList.toggle("full", mode === "what");
+    days[2].classList.toggle("due", mode === "what");
+  }
+  function apply(m, flash) {
+    mode = m;
+    btns.forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+    rows.forEach(p => {
+      const diff = p.dataset.diff === "1";
+      p.querySelector(".tx span").textContent = p.dataset[m];
+      p.querySelector(".side").textContent = m === "real" ? p.dataset.sideReal : p.dataset.sideWhat;
+      p.classList.toggle("alt", diff && m === "what");
+      if (flash && diff) {
+        p.classList.add("flash");
+        setTimeout(() => p.classList.remove("flash"), 450);
+      }
+    });
+    state.textContent = m === "real" ? "ENTSCHIEDEN AN TAG 2" : "MELDUNG MÖGLICHST BINNEN 72 STUNDEN";
+    d3.textContent = m === "real" ? "TAG 3" : "TAG 3 · MELDEN";
+    d3.classList.toggle("due", m === "what");
+    clock();
+  }
+  btns.forEach(b => b.addEventListener("click", () => apply(b.dataset.mode, true)));
+  apply("real", false);
+
+  if (REDUCED) rows.forEach(p => p.classList.add("lit"));
+  onVisible(el, () => {
+    rows.forEach((p, i) => setTimeout(() => {
+      p.classList.add("lit");
+      if (i === 0) days[0].classList.add("full");
+      if (i === rows.length - 1) { shown = true; clock(); }
+    }, 200 + i * 380));
+  });
+})();
+
+/* ============================================================
+   06 · IT-Sicht ⟷ Anlage: die zwei Schritte, die auseinandergehen, leuchten auf
+   ============================================================ */
+(function () {
+  const phases = document.getElementById("phases");
+  if (!phases) return;
+  const btns = [...phases.querySelectorAll(".ph-switch button")];
+  const rows = [...phases.querySelectorAll(".phase")];
+  function apply(mode, flash) {
+    btns.forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+    rows.forEach(p => {
+      const diff = p.dataset.diff === "1";
+      p.querySelector(".tx span").textContent = p.dataset[mode];
+      p.querySelector(".side").textContent = mode === "it" ? p.dataset.sideIt : p.dataset.sideOt;
+      p.classList.toggle("diff", diff);
+      p.classList.remove("it", "ot");
+      p.classList.add(diff && mode === "ot" ? "ot" : "it");
+      if (flash && diff) {
+        p.classList.add("flash");
+        setTimeout(() => p.classList.remove("flash"), 450);
+      }
+    });
+  }
+  btns.forEach(b => b.addEventListener("click", () => apply(b.dataset.mode, true)));
+  apply("it", false);
+})();
+
+/* ============================================================
+   07 · alten Code „richtig gemacht": Pester-Lauf,
+   die zwei echten Bugs werden gefangen, Linter läuft sauber
+   ============================================================ */
+(function () {
+  const fixEl    = document.getElementById("fix");
+  if (!fixEl) return;
+  const ftDots   = document.getElementById("ftDots");
+  const ftCount  = document.getElementById("ftCount");
+  const fixLint  = document.getElementById("fixLint");
+  const fixAgain = document.getElementById("fixAgain");
+  const fixRows  = [...fixEl.querySelectorAll(".fix-row")];
+  const NTESTS   = 26;
+  const BUGDOTS  = new Set([5, 14]);         // zwei Tests fangen die zwei echten Bugs
+  const SOLVE_AT = [4, 10, 17, 23];          // bei diesen Testständen springt je eine Zeile auf „gefixt"
+  for (let i = 0; i < NTESTS; i++) ftDots.appendChild(document.createElement("i"));
+  const ftTicks = [...ftDots.children];
+
+  function fixDone() {
+    fixRows.forEach(r => r.classList.remove("pending", "flash"));
+    ftTicks.forEach(t => { t.className = "pass"; });
+    ftCount.textContent = NTESTS + " / " + NTESTS + " grün";
+    fixLint.textContent = "0 Befunde"; fixLint.classList.remove("run");
+  }
+  function runFix() {
+    fixAgain.disabled = true;
+    if (REDUCED) { fixDone(); fixAgain.disabled = false; return; }
+    fixRows.forEach(r => r.classList.add("pending"));
+    ftTicks.forEach(t => t.className = "");
+    ftCount.textContent = "0 / " + NTESTS;
+    fixLint.textContent = "prüft …"; fixLint.classList.add("run");
+    let i = 0;
+    const iv = setInterval(() => {
+      if (i >= NTESTS) { clearInterval(iv); fixDone(); fixAgain.disabled = false; return; }
+      if (BUGDOTS.has(i)) {                   // Bug-Test blitzt rot, wird dann grün
+        const t = ftTicks[i];
+        t.classList.add("bug");
+        setTimeout(() => { t.classList.remove("bug"); t.classList.add("pass"); }, 280);
+      } else ftTicks[i].classList.add("pass");
+      i++;
+      ftCount.textContent = i + " / " + NTESTS;
+      const ri = SOLVE_AT.indexOf(i);
+      if (ri >= 0 && fixRows[ri]) {
+        const row = fixRows[ri];
+        row.classList.remove("pending");
+        row.classList.add("flash");
+        setTimeout(() => row.classList.remove("flash"), 420);
+      }
+    }, 72);
+  }
+  fixAgain.addEventListener("click", runFix);
+  if (REDUCED) { fixDone(); return; }
+  /* vor dem ersten Lauf im „ungetesteten" Zustand zeigen */
+  fixRows.forEach(r => r.classList.add("pending"));
+  ftCount.textContent = "0 / " + NTESTS;
+  fixLint.textContent = "—"; fixLint.classList.add("run");
+  onVisible(fixEl, runFix);
+})();
+</script>
+</body>
+</html>
